@@ -14,6 +14,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import nischitweaker.Tags;
+import nischitweaker.features.customlevelup2skills.CustomSkills;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -90,7 +91,11 @@ public abstract class SkillPacketHandlerMixin {
     @WrapMethod(method = "handleClassChange", remap = false)
     private void nischitweaker_validateClassChange(byte newClass, boolean reclass, EntityPlayerMP player, Operation<Void> original) {
         IPlayerClass properties = SkillRegistry.getPlayer(player);
-        if (newClass < 0 || newClass > 2 || properties.getSpecialization() == newClass) return;
+        if (!CustomSkills.getClassPages().contains((int) newClass)) {
+            nischitweaker$reject(player, "invalid class " + newClass);
+            return;
+        }
+        if (properties.getSpecialization() == newClass) return;
 
         boolean hasClass = properties.hasClass();
         if (hasClass) {

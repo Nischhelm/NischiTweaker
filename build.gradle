@@ -131,6 +131,8 @@ dependencies {
     implementation fg.deobf("curse.maven:better-survival-mod-260360:5729552")
     //curseforge jars have a duplicate entry that breaks deobf
     compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.709")
+    compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-API:4.1.20.709")
+    compileOnly fg.deobf("CraftTweaker2:ZenScript:4.1.20.709")
     compileOnly fg.deobf("curse.maven:fancymenu-367706:4655936")
     compileOnly fg.deobf("curse.maven:reborncore-237903:3330308")
     compileOnly fg.deobf("curse.maven:nuclearcraft-mod-226254:6151363")

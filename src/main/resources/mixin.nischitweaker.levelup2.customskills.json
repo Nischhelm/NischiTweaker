@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "levelup2.PlayerExtensionMixin",
+    "levelup2.SkillRegistryMixin"
+  ],
+  "client": [
+    "levelup2.GuiImageAccessor",
+    "levelup2.GuiSkillsMixin",
+    "levelup2.GuiSpecializationMixin",
+    "levelup2.I18nAccessor",
+    "levelup2.LocaleMixin_CustomSkills"
+  ]
+}

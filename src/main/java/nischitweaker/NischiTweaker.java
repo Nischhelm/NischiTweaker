@@ -1,6 +1,7 @@
 package nischitweaker;
 
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
@@ -11,6 +12,7 @@ import nischitweaker.features.antilure.AntiLureClient;
 import nischitweaker.features.antilure.ParasiteMelting;
 import nischitweaker.features.bookwyrmbucket.BucketedBookWyrm;
 import nischitweaker.features.infestedbed.InfestedBed;
+import nischitweaker.features.customlevelup2skills.CustomSkills;
 import nischitweaker.network.PacketHandler;
 
 @Mod(
@@ -44,5 +46,7 @@ public class NischiTweaker {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         ConfigHandler.updateFolders();
+        if(event.getSide().isClient() && ConfigHandler.levelup2.customSkills && Loader.isModLoaded("levelup2"))
+            CustomSkills.addTranslations();
     }
 }

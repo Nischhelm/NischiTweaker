@@ -26,4 +26,11 @@ public class LevelUp2Config {
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.levelup2.exploitfix.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "levelup2", targetVersionRange = "(,1.1.23]", desired = true, warnIngame = false, reason = "Compat for Level Up! Reloaded")
     public boolean exploitFix = true;
+
+    @Config.Comment("Allows adding Level Up! skills and skill pages with CraftTweaker (mods.nischitweaker.LevelUpSkills)")
+    @Config.Name("Custom Skills (LevelUp2)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.levelup2.customskills.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "levelup2", targetVersionRange = "(,1.1.23]", desired = true, warnIngame = false, reason = "Requires mod to properly function")
+    public boolean customSkills = true;
 }
