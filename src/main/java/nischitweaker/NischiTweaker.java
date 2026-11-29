@@ -7,6 +7,7 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.SRParasitesConfig;
+import nischitweaker.features.BaubleDamageModifiers;
 import nischitweaker.features.GreaterXPTome;
 import nischitweaker.features.antilure.AntiLure;
 import nischitweaker.features.antilure.AntiLureClient;
@@ -43,6 +44,8 @@ public class NischiTweaker {
             MinecraftForge.EVENT_BUS.register(ParasiteMelting.class);
             if(event.getSide().isClient()) MinecraftForge.EVENT_BUS.register(AntiLureClient.class);
         }
+        if(BaubleDamageModifiers.isEnabled())
+            MinecraftForge.EVENT_BUS.register(BaubleDamageModifiers.class);
         if(event.getSide().isClient() && ConfigHandler.ebwizardry.wandsUsePlayerMana && Loader.isModLoaded("ebwizardry") && Loader.isModLoaded("xat"))
             MinecraftForge.EVENT_BUS.register(WandManaCostPreview.class);
     }

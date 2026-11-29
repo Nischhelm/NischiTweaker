@@ -30,4 +30,13 @@ public class BountifulBaublesConfig {
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.bountifulbaubles.itemmodifierremoval.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "bountifulbaubles", desired = true, warnIngame = false, reason = "Compat for Bountiful Baubles")
     public boolean itemModifierRemovalFix = true;
+
+    @Config.Comment({
+            "Bauble modifiers giving +% attack damage (Jagged, Spiked, Angry, Menacing) give +% damage instead.",
+            "Applies to all damage dealt by the player instead of only the attack damage attribute."
+    })
+    @Config.Name("Attack Damage Modifiers As Damage Bonus (MixinToggle)")
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.bountifulbaubles.damagemodifiers.json", defaultValue = false)
+    @MixinConfig.CompatHandling(modid = "bountifulbaubles", desired = true, warnIngame = false, reason = "Compat for Bountiful Baubles")
+    public boolean attackDamageModifiersAsDamage = false;
 }

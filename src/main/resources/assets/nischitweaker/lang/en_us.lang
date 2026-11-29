@@ -31,3 +31,8 @@ nischitweaker.msg.antilure.none=There are no parasites nearby
 nischitweaker.msg.antilure.silent=The hive doesn't answer right now
 nischitweaker.msg.antilure.dimension=The hive can't be reached from here
 nischitweaker.lycanitesmobs.reservedmana=(%s reserved)
+
+nischitweaker.bountifulbaubles.modifier.jagged.info=§9Jagged: +2% damage
+nischitweaker.bountifulbaubles.modifier.spiked.info=§9Spiked: +4% damage
+nischitweaker.bountifulbaubles.modifier.angry.info=§9Angry: +6% damage
+nischitweaker.bountifulbaubles.modifier.menacing.info=§9Menacing: +8% damage
