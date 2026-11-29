@@ -14,6 +14,7 @@ import nischitweaker.features.antilure.ParasiteMelting;
 import nischitweaker.features.bookwyrmbucket.BucketedBookWyrm;
 import nischitweaker.features.infestedbed.InfestedBed;
 import nischitweaker.features.customlevelup2skills.CustomSkills;
+import nischitweaker.features.playermana.WandManaCostPreview;
 import nischitweaker.network.PacketHandler;
 
 @Mod(
@@ -42,6 +43,8 @@ public class NischiTweaker {
             MinecraftForge.EVENT_BUS.register(ParasiteMelting.class);
             if(event.getSide().isClient()) MinecraftForge.EVENT_BUS.register(AntiLureClient.class);
         }
+        if(event.getSide().isClient() && ConfigHandler.ebwizardry.wandsUsePlayerMana && Loader.isModLoaded("ebwizardry") && Loader.isModLoaded("xat"))
+            MinecraftForge.EVENT_BUS.register(WandManaCostPreview.class);
     }
 
     @Mod.EventHandler

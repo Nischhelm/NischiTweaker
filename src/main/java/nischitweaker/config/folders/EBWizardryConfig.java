@@ -69,6 +69,27 @@ public class EBWizardryConfig extends ConfigFolder {
     public boolean wizardDrops = true;
 
     @Config.Comment({
+            "Wands use Trinkets and Baubles mana instead of storing their own mana.",
+            "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
+            "Wands can't be charged with crystals anymore, wizard armor keeps its own mana."
+    })
+    @Config.Name("Wands Use Player Mana (MixinToggle)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.playermana.json", defaultValue = false)
+    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Requires mod to properly function")
+    @MixinConfig.CompatHandling(modid = "xat", desired = true, warnIngame = false, reason = "Requires mod to properly function")
+    public boolean wandsUsePlayerMana = false;
+
+    @Config.Comment({
+            "Trinkets and Baubles mana per point of Wizardry mana.",
+            "Spell costs are divided by how much more mana the wand could store than a novice wand without upgrades, so higher wand tiers and storage upgrades make spells cheaper.",
+            "Refills from condenser and siphon upgrades, rings and mana flasks use the same multiplier."
+    })
+    @Config.Name("Wand Mana Multiplier")
+    @Config.RangeDouble(min = 0)
+    public float spellManaCostMultiplier = 0.15F;
+
+    @Config.Comment({
             "Blocks that wizardry spells cannot break",
             "Leave empty to disable mixin (requires restart)"
     })

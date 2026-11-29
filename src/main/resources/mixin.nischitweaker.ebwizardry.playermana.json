@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "ebwizardry.ForfeitMixin_PlayerMana",
+    "ebwizardry.ItemArtefactMixin_PlayerMana",
+    "ebwizardry.ItemManaFlaskMixin_PlayerMana",
+    "ebwizardry.ItemWandMixin_PlayerMana",
+    "ebwizardry.WizardryEventHandlerMixin_PlayerMana"
+  ],
+  "client": [
+    "ebwizardry.ItemWandMixin_PlayerManaTooltip"
+  ]
+}

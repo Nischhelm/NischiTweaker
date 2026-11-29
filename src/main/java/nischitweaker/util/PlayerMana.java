@@ -24,6 +24,16 @@ public class PlayerMana {
         return magic == null ? 0 : magic.getMaxMana();
     }
 
+    // creative or trinkets and baubles mana disabled
+    public static boolean isUnlimited(EntityPlayer player) {
+        return canSpend(player, Float.MAX_VALUE);
+    }
+
+    public static boolean needsMana(EntityPlayer player) {
+        MagicStats magic = Capabilities.getMagicStats(player);
+        return magic != null && magic.needMana();
+    }
+
     public static boolean canSpend(EntityPlayer player, float cost) {
         MagicStats magic = Capabilities.getMagicStats(player);
         return magic != null && magic.canSpendMana(cost);

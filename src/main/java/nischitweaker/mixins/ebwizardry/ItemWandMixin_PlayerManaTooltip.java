@@ -1,0 +1,22 @@
+package nischitweaker.mixins.ebwizardry;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import electroblob.wizardry.item.ItemWand;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Slice;
+
+import java.util.List;
+
+// wands don't store mana, so the advanced tooltip doesn't show it
+@Mixin(ItemWand.class)
+public abstract class ItemWandMixin_PlayerManaTooltip {
+    @WrapWithCondition(
+            method = "addInformation",
+            at = @At(value = "INVOKE", target = "Ljava/util/List;add(Ljava/lang/Object;)Z", ordinal = 0, remap = false),
+            slice = @Slice(from = @At(value = "CONSTANT", args = "stringValue=item.ebwizardry:wand.mana"))
+    )
+    private boolean nischitweaker_ebwizardryItemWand_addInformation_hideMana(List<Object> tooltip, Object line) {
+        return false;
+    }
+}
