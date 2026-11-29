@@ -35,6 +35,12 @@ public class EBWizardryConfig extends ConfigFolder {
     @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
     public boolean arcaneTomeStackSize = true;
 
+    @Config.Comment("Arcane workbench spell book slots don't accept spells of a higher tier than the wand")
+    @Config.Name("Limit Spell Books To Wand Tier (MixinToggle)")
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.spellbooktier.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    public boolean spellBookWandTier = true;
+
     @Config.Comment("Remove scroll and armor upgrade recipes from JEI")
     @Config.Name("Disable Scroll & Armor Upgrade JEI Recipes (MixinToggle)")
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeiworkbench.json", defaultValue = true)
