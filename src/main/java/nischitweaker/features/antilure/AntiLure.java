@@ -20,7 +20,6 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Loader;
 import nischitweaker.Tags;
 import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.SRParasitesConfig;
@@ -34,10 +33,6 @@ import java.util.stream.Collectors;
 public class AntiLure {
     public static Block BLOCK;
     public static Item ITEM;
-
-    public static boolean isEnabled() {
-        return Loader.isModLoaded("srparasites") && Loader.isModLoaded("srpmixins") && ConfigHandler.srparasites.antiLure.enabled;
-    }
 
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
         BLOCK = new BlockAntiLure()

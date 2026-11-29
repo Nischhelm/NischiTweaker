@@ -4,7 +4,9 @@ import com.google.common.collect.ImmutableMap;
 import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import net.minecraftforge.fml.common.Loader;
 import nischitweaker.Tags;
+import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.ConfigFolder;
 import nischitweaker.features.antilure.AntiLure;
 
@@ -38,6 +40,10 @@ public class SRParasitesConfig extends ConfigFolder {
     }
 
     public static class AntiLureConfig extends ConfigFolder {
+
+        public static boolean isEnabled() {
+            return Loader.isModLoaded("srparasites") && Loader.isModLoaded("srpmixins") && ConfigHandler.srparasites.antiLure.enabled;
+        }
 
         @Config.Comment({
                 "Right clicking an Anti-Lure melts all parasites around it and breaks it.",

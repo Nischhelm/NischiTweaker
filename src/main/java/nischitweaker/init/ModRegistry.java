@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import nischitweaker.config.folders.SRParasitesConfig;
 import nischitweaker.features.GreaterXPTome;
 import nischitweaker.features.antilure.AntiLure;
 import nischitweaker.features.bookwyrmbucket.BucketedBookWyrm;
@@ -19,13 +20,13 @@ public class ModRegistry {
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
         if (InfestedBed.isEnabled()) InfestedBed.registerBlocks(event);
-        if (AntiLure.isEnabled()) AntiLure.registerBlocks(event);
+        if (SRParasitesConfig.AntiLureConfig.isEnabled()) AntiLure.registerBlocks(event);
     }
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
         if (InfestedBed.isEnabled()) InfestedBed.registerItems(event);
-        if (AntiLure.isEnabled()) AntiLure.registerItems(event);
+        if (SRParasitesConfig.AntiLureConfig.isEnabled()) AntiLure.registerItems(event);
         if (BucketedBookWyrm.isEnabled()) BucketedBookWyrm.registerItems(event);
     }
 

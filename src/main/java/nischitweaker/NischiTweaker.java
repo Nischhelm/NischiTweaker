@@ -6,6 +6,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import nischitweaker.config.ConfigHandler;
+import nischitweaker.config.folders.SRParasitesConfig;
 import nischitweaker.features.GreaterXPTome;
 import nischitweaker.features.antilure.AntiLure;
 import nischitweaker.features.antilure.AntiLureClient;
@@ -36,7 +37,7 @@ public class NischiTweaker {
         if(InfestedBed.isEnabled()) {
             MinecraftForge.EVENT_BUS.register(InfestedBed.class);
         }
-        if(AntiLure.isEnabled()) {
+        if(SRParasitesConfig.AntiLureConfig.isEnabled()) {
             MinecraftForge.EVENT_BUS.register(AntiLure.class);
             MinecraftForge.EVENT_BUS.register(ParasiteMelting.class);
             if(event.getSide().isClient()) MinecraftForge.EVENT_BUS.register(AntiLureClient.class);
