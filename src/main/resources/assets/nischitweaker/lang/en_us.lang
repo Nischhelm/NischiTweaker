@@ -30,3 +30,4 @@ nischitweaker.msg.antilure.used=Parasites melt away. The hive evolves...
 nischitweaker.msg.antilure.none=There are no parasites nearby
 nischitweaker.msg.antilure.silent=The hive doesn't answer right now
 nischitweaker.msg.antilure.dimension=The hive can't be reached from here
+nischitweaker.lycanitesmobs.reservedmana=(%s reserved)

@@ -126,6 +126,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Level Up! Reloaded")
 	public static LevelUp2Config levelup2 = new LevelUp2Config();
 
+	@Config.Name("Lycanites Mobs")
+	public static LycanitesMobsConfig lycanitesmobs = new LycanitesMobsConfig();
+
 	@Config.Name("Global GameRules")
 	public static GlobalGameRulesConfig globalgamerules = new GlobalGameRulesConfig();
 
