@@ -27,6 +27,13 @@ public class LevelUp2Config {
     @MixinConfig.CompatHandling(modid = "levelup2", targetVersionRange = "(,1.1.23]", desired = true, warnIngame = false, reason = "Compat for Level Up! Reloaded")
     public boolean exploitFix = true;
 
+    @Config.Comment("Skills disabled in the Level Up! skill jsons no longer work for players that already learned them. Their levels are kept and work again if the skill gets enabled again")
+    @Config.Name("Disabled Skills Have No Effect (MixinToggle)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.levelup2.disabledskills.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "levelup2", targetVersionRange = "(,1.1.23]", desired = true, warnIngame = false, reason = "Requires mod to properly function")
+    public boolean disabledSkillsHaveNoEffect = true;
+
     @Config.Comment("Allows adding Level Up! skills and skill pages with CraftTweaker (mods.nischitweaker.LevelUpSkills)")
     @Config.Name("Custom Skills (LevelUp2)")
     @Config.RequiresMcRestart

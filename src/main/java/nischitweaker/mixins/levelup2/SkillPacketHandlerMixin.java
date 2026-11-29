@@ -14,6 +14,7 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import nischitweaker.Tags;
+import nischitweaker.util.LevelUpHelper;
 import nischitweaker.features.customlevelup2skills.CustomSkills;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -51,9 +52,9 @@ public abstract class SkillPacketHandlerMixin {
             int current = properties.getSkillLevel(entry.getKey());
             int target = entry.getValue();
             if (target == current) continue;
-            SkillProperties skillProperties = nischitweaker$getProperties(skill);
+            SkillProperties skillProperties = LevelUpHelper.getProperties(skill);
             int maxLevel = skillProperties != null ? skillProperties.getLevels().length : skill.getMaxLevel();
-            if (target < current || target > maxLevel || !nischitweaker$isEnabled(skill)) {
+            if (target < current || target > maxLevel || !LevelUpHelper.isEnabled(skill)) {
                 nischitweaker$reject(player, "invalid level " + target + " for " + entry.getKey());
                 return;
             }
@@ -69,7 +70,7 @@ public abstract class SkillPacketHandlerMixin {
             if (prerequisites != null) {
                 for (String prerequisite : prerequisites) {
                     IPlayerSkill check = SkillRegistry.getSkillFromName(prerequisite);
-                    if (check != null && nischitweaker$isEnabled(check) && requested.getOrDefault(prerequisite, properties.getSkillLevel(prerequisite)) == 0) {
+                    if (check != null && LevelUpHelper.isEnabled(check) && requested.getOrDefault(prerequisite, properties.getSkillLevel(prerequisite)) == 0) {
                         nischitweaker$reject(player, "missing prerequisite " + prerequisite + " for " + entry.getKey());
                         return;
                     }
@@ -109,18 +110,6 @@ public abstract class SkillPacketHandlerMixin {
         }
 
         original.call(newClass, hasClass, player);
-    }
-
-    // json skill properties only get copied into the skill objects on the client (SkillProperties.fromNBT), a dedicated server only has them in the registry
-    @Unique
-    private static SkillProperties nischitweaker$getProperties(IPlayerSkill skill) {
-        return skill.hasExternalJson() ? SkillRegistry.getProperty(skill) : null;
-    }
-
-    @Unique
-    private static boolean nischitweaker$isEnabled(IPlayerSkill skill) {
-        SkillProperties skillProperties = nischitweaker$getProperties(skill);
-        return skillProperties != null ? skillProperties.isEnabled() : skill.isEnabled();
     }
 
     @Unique
