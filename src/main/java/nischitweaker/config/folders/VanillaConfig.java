@@ -1,19 +1,28 @@
 package nischitweaker.config.folders;
 
 import fermiumbooter.annotations.MixinConfig;
+import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.config.Config;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import nischitweaker.MixinUtil;
 import nischitweaker.Tags;
+import nischitweaker.config.ConfigFolder;
 import nischitweaker.config.ConfigHandler;
 
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
-public class VanillaConfig {
+public class VanillaConfig extends ConfigFolder {
 
     static {
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.frostwalkermulti.json", () -> ConfigHandler.vanilla.frostWalkerMulti != 1F);
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.newworlddifficulty.json", () -> ConfigHandler.vanilla.newWorldDifficulty != Difficulty.NORMAL);
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.boatfallbreak.json", () -> ConfigHandler.vanilla.boatFallBreak != BoatFallBreak.DISABLE_MIXIN);
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.srparasites.cylindricaldespawn.json", () -> ConfigHandler.vanilla.cylindricalDespawn, "srparasites");
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.edibleitems.json", () -> ConfigHandler.vanilla.edibleItemNames);
     }
 
     @Config.Comment({
@@ -94,4 +103,28 @@ public class VanillaConfig {
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.cylindricaldespawn.json", defaultValue = false)
     public boolean cylindricalDespawn = false;
+
+    @Config.Comment({
+            "Items that can be eaten - without restoring hunger.",
+            "Only works for items that can't be used with right click already.",
+            "Empty list to disable mixin (requires restart)"
+    })
+    @Config.Name("Edible Items (MixinToggle)")
+    public Set<String> edibleItemNames = new LinkedHashSet<>();
+
+    @Config.Ignore
+    private final Set<Item> edibleItems = new HashSet<>();
+
+    @Override
+    protected void updateConfig() {
+        edibleItems.clear();
+        for (String name : edibleItemNames) {
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(name.trim()));
+            if (item != null) edibleItems.add(item);
+        }
+    }
+
+    public boolean isEdible(Item item) {
+        return edibleItems.contains(item);
+    }
 }
