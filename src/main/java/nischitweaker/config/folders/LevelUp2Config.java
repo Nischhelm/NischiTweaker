@@ -8,7 +8,7 @@ import nischitweaker.Tags;
 public class LevelUp2Config {
 
     @Config.Comment("Makes stealth attacks require the target to not face the player, instead of incorrectly checking the opposite: whether the player is facing the target")
-    @Config.Name("Fix Stealth (LevelUp2)")
+    @Config.Name("Fix Stealth (MixinToggle)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.levelup2.fixstealth.json", defaultValue = true)
     @MixinConfig.CompatHandling(
@@ -35,7 +35,7 @@ public class LevelUp2Config {
     public boolean disabledSkillsHaveNoEffect = true;
 
     @Config.Comment("Allows adding Level Up! skills and skill pages with CraftTweaker (mods.nischitweaker.LevelUpSkills)")
-    @Config.Name("Custom Skills (LevelUp2)")
+    @Config.Name("Custom Skills (MixinToggle)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.levelup2.customskills.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "levelup2", targetVersionRange = "(,1.1.23]", desired = true, warnIngame = false, reason = "Requires mod to properly function")

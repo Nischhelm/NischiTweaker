@@ -24,7 +24,7 @@ public class NetherAPIConfig {
             "How big nether biomes will be.",
             "Set to 3 (default) to disable mixin (requires restart)."
     })
-    @Config.Name("Nether Biome Size")
+    @Config.Name("Nether Biome Size (MixinToggle)")
     @Config.RangeInt(min = 1)
     public int netherBiomeSize = 1;
 }

@@ -20,7 +20,7 @@ public class VanillaConfig {
             "Increases frost walker frosted size by this amount. Big multipliers can be laggy.",
             "Disable mixin by setting to 1"
     })
-    @Config.Name("Frost Walker Size Multiplier")
+    @Config.Name("Frost Walker Size Multiplier (MixinToggle)")
     @Config.RangeDouble(min = 0)
     public float frostWalkerMulti = 1.75F;
 
@@ -29,7 +29,7 @@ public class VanillaConfig {
             "Disable mixin by setting to NORMAL",
             "This is meant to replace Global GameRules' feature, as that updates the config after each world unload"
     })
-    @Config.Name("New World Difficulty")
+    @Config.Name("New World Difficulty (MixinToggle)")
     public Difficulty newWorldDifficulty = Difficulty.NORMAL;
     public enum Difficulty { //Own enum so the config doesn't load EnumDifficulty during coremod construction (obfuscated names aren't remapped yet)
         PEACEFUL, EASY, NORMAL, HARD
@@ -78,7 +78,7 @@ public class VanillaConfig {
             "NO_BREAK: boats never break from falling. ALWAYS_BREAK: boats always break when falling more than 3 blocks onto land, like in 1.8",
             "DISABLE_MIXIN: vanilla behaviour"
     })
-    @Config.Name("Boat Fall Breaking")
+    @Config.Name("Boat Fall Breaking (MixinToggle)")
     @Config.RequiresMcRestart
     public BoatFallBreak boatFallBreak = BoatFallBreak.NO_BREAK;
     public enum BoatFallBreak {

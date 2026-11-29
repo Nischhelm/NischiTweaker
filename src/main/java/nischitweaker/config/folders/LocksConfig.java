@@ -25,7 +25,7 @@ public class LocksConfig {
             "Lock picking close-to-fail pitch multiplier",
             "Disable mixin by setting to the default value of 1.25 (requires restart)."
     })
-    @Config.Name("Lock Picking Pitch Multiplier")
+    @Config.Name("Lock Picking Pitch Multiplier (MixinToggle)")
     @Config.RangeDouble(min = 0.0, max = 2.0)
     public float lockPickingPitchMultiplier = 0.5F;
 

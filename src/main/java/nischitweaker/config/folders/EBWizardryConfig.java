@@ -72,7 +72,7 @@ public class EBWizardryConfig extends ConfigFolder {
             "Blocks that wizardry spells cannot break",
             "Leave empty to disable mixin (requires restart)"
     })
-    @Config.Name("Wizardry Unbreakable Blocks (Mixin Toggle)")
+    @Config.Name("Wizardry Unbreakable Blocks (MixinToggle)")
     public Set<String> wizardryUnbreakableBlocks = new LinkedHashSet<>(Arrays.asList(
             "minecraft:mob_spawner",
             "minecraft:chest"

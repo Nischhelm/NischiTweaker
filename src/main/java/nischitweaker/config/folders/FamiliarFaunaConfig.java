@@ -17,7 +17,7 @@ public class FamiliarFaunaConfig {
             "Maximum height for pixie spawning",
             "Set to -1 to disable mixin (requires restart)"
     })
-    @Config.Name("Pixie Max Spawn Height (Mixin Toggle)")
+    @Config.Name("Pixie Max Spawn Height (MixinToggle)")
     @Config.RangeInt(min = -1, max = 256)
     public int pixieMaxSpawnHeight = 110;
 }

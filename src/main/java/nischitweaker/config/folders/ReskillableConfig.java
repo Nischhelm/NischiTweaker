@@ -31,7 +31,7 @@ public class ReskillableConfig extends ConfigFolder {
             "Items that can be repaired with Golden Osmosis trait",
             "Empty list to disable mixin (requires restart)"
     })
-    @Config.Name("Golden Osmosis Repairable Items")
+    @Config.Name("Golden Osmosis Repairable Items (MixinToggle)")
     public Set<String> goldenOsmosisRepairableItems = new LinkedHashSet<>();
 
     @Config.Comment("Fixes a potential exploit in Reskillable")

@@ -91,7 +91,7 @@ public class CT_LevelUpSkills {
 
     static boolean checkCanRegister(String what) {
         if (!ConfigHandler.levelup2.customSkills) {
-            CraftTweakerAPI.logError("Can't add Level Up! " + what + ", Custom Skills (LevelUp2) is disabled in the NischiTweaker config");
+            CraftTweakerAPI.logError("Can't add Level Up! " + what + ", Custom Skills (MixinToggle) is disabled in the NischiTweaker config");
             return false;
         }
         if (CustomSkills.isRegistered()) {

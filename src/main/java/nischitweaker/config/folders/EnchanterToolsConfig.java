@@ -11,9 +11,7 @@ import nischitweaker.config.ConfigHandler;
 public class EnchanterToolsConfig {
 
     static {
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.enchantertools.inkwell.early.json", () -> ConfigHandler.enchanterTools.inkwellReplaceChance, "enchanter_tools");
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.enchantertools.comprehension.json", () -> ConfigHandler.enchanterTools.comprehensionChance, "enchanter_tools");
-    }
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.enchantertools.inkwell.early.json", () -> ConfigHandler.enchanterTools.inkwellReplaceChance, "enchanter_tools");    }
 
     @Config.Comment({
             "Chance to replace enchanted book trades with enchanted inkwell trades (with max ench lvl) on librarians.",

@@ -18,7 +18,7 @@ public class BloodmoonConfig {
             "Prevent bloodmoons if all players are below this SRP evolution phase (and evolution is enabled)",
             "Disable mixin by setting to -1 (requires restart)"
     })
-    @Config.Name("Bloodmoon Minimum Phase (Mixin Toggle)")
+    @Config.Name("Bloodmoon Minimum Phase (MixinToggle)")
     @Config.RangeInt(min = -1, max = 10)
     @Config.SlidingOption
     public int bloodmoonMinPhase = 3;
@@ -39,7 +39,7 @@ public class BloodmoonConfig {
             "Requires \"Lost Cities Bloodmoons\" and SRPMixins",
             "With SRPMixins \"Fix Spawning Entirely\", SRPMixins already spawns parasites during blood moons. Use its mob cap rules with [bloodmoon = true] instead"
     })
-    @Config.Name("Lost Cities Bloodmoon Parasites (Mixin Toggle)")
+    @Config.Name("Lost Cities Bloodmoon Parasites (MixinToggle)")
     @Config.RequiresMcRestart
     public boolean lostCitiesParasites = false;
 

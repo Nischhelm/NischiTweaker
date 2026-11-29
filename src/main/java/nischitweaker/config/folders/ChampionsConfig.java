@@ -21,7 +21,7 @@ public class ChampionsConfig {
             " so by default 50/0.5 = 100 base dmg",
             "Disable mixin by setting to 0 (requires restart)"
     })
-    @Config.Name("Damage Cap per growthFactor (Mixin Toggle)")
+    @Config.Name("Damage Cap per growthFactor (MixinToggle)")
     @Config.RangeDouble(min = 0.0)
     public float flatDamageAmount = 50;
 
@@ -29,7 +29,7 @@ public class ChampionsConfig {
             "Champion spawn chance increase for parasites in phase 9+ (0.5 = 50% increase)",
             "Set to 0 to disable mixin (requires restart)"
     })
-    @Config.Name("Champion Parasite Chance Increase (Mixin Toggle)")
+    @Config.Name("Champion Parasite Chance Increase (MixinToggle)")
     @Config.RangeDouble(min = 0.0)
     public float championParasiteChanceIncrease = 0.5F;
 }

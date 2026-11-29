@@ -22,7 +22,7 @@ public class ModContainerConfig {
             "Map of modids to dependencies that should be removed.",
             "This will not magically remove actual dependencies, just the declaration in @Mod or mcmod.info"
     })
-    @Config.Name("Removed declared Dependencies")
+    @Config.Name("Removed declared Dependencies (MixinToggle)")
     public Map<String, ArrayList<String>> removedDependencies = new LinkedHashMap<>();
     private void initRemovedDependencies() {
         removedDependencies.put("zenutils", new ArrayList<>(Collections.singletonList("configanytime")));

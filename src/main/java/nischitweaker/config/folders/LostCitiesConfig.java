@@ -46,7 +46,7 @@ public class LostCitiesConfig {
             "Lost Cities portals (sleeping in a bed) are locked until the player reaches this SRP evolution phase",
             "Disable mixin by setting to -1 (requires restart)"
     })
-    @Config.Name("Portal Phase Lock (Mixin Toggle)")
+    @Config.Name("Portal Phase Lock (MixinToggle)")
     @Config.RangeInt(min = -1, max = 10)
     public int portalPhaseLock = -1;
 }
