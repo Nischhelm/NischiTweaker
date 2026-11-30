@@ -5,10 +5,12 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
 import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.SRParasitesConfig;
 import nischitweaker.features.BaubleDamageModifiers;
 import nischitweaker.features.GreaterXPTome;
+import nischitweaker.features.QuestBookAutoUpdate;
 import nischitweaker.features.antilure.AntiLure;
 import nischitweaker.features.antilure.AntiLureClient;
 import nischitweaker.features.antilure.ParasiteMelting;
@@ -55,5 +57,11 @@ public class NischiTweaker {
         ConfigHandler.updateFolders();
         if(event.getSide().isClient() && ConfigHandler.levelup2.customSkills && Loader.isModLoaded("levelup2"))
             CustomSkills.addTranslations();
+    }
+
+    @Mod.EventHandler
+    public void serverStarted(FMLServerStartedEvent event) {
+        if(ConfigHandler.betterquesting.autoUpdate && ConfigHandler.betterquesting.progressByName && Loader.isModLoaded("betterquesting"))
+            QuestBookAutoUpdate.update();
     }
 }

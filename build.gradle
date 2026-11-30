@@ -101,6 +101,7 @@ dependencies {
     implementation fg.deobf("curse.maven:srp-mixins-1119777:9741646")
     implementation fg.deobf("curse.maven:autoreglib-250363:2746011")
     implementation fg.deobf("curse.maven:wolf-armor-and-storage-253689:3648545")
+    implementation fg.deobf("curse.maven:betterquesting-238856:2950248")
     implementation fg.deobf("curse.maven:simple-difficulty-360779:3613814")
     implementation fg.deobf("curse.maven:fermiummixins-1303863:8150964")
     implementation fg.deobf("curse.maven:first-aid-276837:4414252")

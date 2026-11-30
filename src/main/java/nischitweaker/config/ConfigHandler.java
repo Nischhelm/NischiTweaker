@@ -168,6 +168,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Better Survival")
 	public static BetterSurvivalConfig bettersurvival = new BetterSurvivalConfig();
 
+	@Config.Name("BetterQuesting")
+	public static BetterQuestingConfig betterquesting = new BetterQuestingConfig();
+
 	@Config.Name("Waystones")
 	public static WaystonesConfig waystones = new WaystonesConfig();
 
