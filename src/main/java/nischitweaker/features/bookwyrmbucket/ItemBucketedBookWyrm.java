@@ -286,7 +286,16 @@ public class ItemBucketedBookWyrm extends Item {
         NBTTagCompound tag = stack.getTagCompound();
         if (tag == null || !tag.hasKey(COOLDOWN_END_KEY)) return 0;
         if (FMLCommonHandler.instance().getSide() != Side.CLIENT) return 0;
-        World world = Minecraft.getMinecraft().world;
-        return world == null ? 0 : Math.max(0, tag.getLong(COOLDOWN_END_KEY) - world.getTotalWorldTime());
+        long now = ClientWorldTime.get();
+        return now < 0 ? 0 : Math.max(0, tag.getLong(COOLDOWN_END_KEY) - now);
+    }
+
+    // Separate class so the client world type is only loaded on clients
+    @SideOnly(Side.CLIENT)
+    private static class ClientWorldTime {
+        private static long get() {
+            World world = Minecraft.getMinecraft().world;
+            return world == null ? -1 : world.getTotalWorldTime();
+        }
     }
 }
