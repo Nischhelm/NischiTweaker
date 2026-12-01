@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "spartanweaponry.EntityThrownWeaponMixin_Enchantments",
+    "spartanweaponry.EntityPlayerMixin_ThrownWeapon",
+    "spartanweaponry.EntityLivingMixin_ThrownWeapon",
+    "spartanweaponry.RecipeEnchantmentConverterMixin"
+  ],
+  "client": [
+    "spartanweaponry.ItemThrowingWeaponMixin_InvalidEnchantments"
+  ]
+}

@@ -147,6 +147,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Spartan Shields")
 	public static SpartanShieldsConfig spartanshields = new SpartanShieldsConfig();
 
+	@Config.Name("Spartan Weaponry")
+	public static SpartanWeaponryConfig spartanweaponry = new SpartanWeaponryConfig();
+
 	@Config.Name("Battle Towers")
 	public static BattleTowersConfig battletowers = new BattleTowersConfig();
 
