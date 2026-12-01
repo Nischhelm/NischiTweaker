@@ -41,6 +41,12 @@ public class EBWizardryConfig extends ConfigFolder {
     @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
     public boolean spellBookWandTier = true;
 
+    @Config.Comment("Show the applied upgrades in the wand tooltip")
+    @Config.Name("Wand Upgrade Tooltip (MixinToggle)")
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.upgradetooltip.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    public boolean wandUpgradeTooltip = true;
+
     @Config.Comment("Remove scroll and armor upgrade recipes from JEI")
     @Config.Name("Disable Scroll & Armor Upgrade JEI Recipes (MixinToggle)")
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeiworkbench.json", defaultValue = true)

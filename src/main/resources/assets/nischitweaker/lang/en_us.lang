@@ -31,6 +31,17 @@ nischitweaker.msg.antilure.none=There are no parasites nearby
 nischitweaker.msg.antilure.silent=The hive doesn't answer right now
 nischitweaker.msg.antilure.dimension=The hive can't be reached from here
 nischitweaker.lycanitesmobs.reservedmana=(%s reserved)
+nischitweaker.ebwizardry.wand.upgrades=Upgrades: %s/%s
+nischitweaker.ebwizardry.wand.upgrade=%sx %s
+nischitweaker.ebwizardry.upgrade.storage_upgrade=Storage
+nischitweaker.ebwizardry.upgrade.siphon_upgrade=Siphon
+nischitweaker.ebwizardry.upgrade.condenser_upgrade=Condenser
+nischitweaker.ebwizardry.upgrade.range_upgrade=Range
+nischitweaker.ebwizardry.upgrade.duration_upgrade=Duration
+nischitweaker.ebwizardry.upgrade.cooldown_upgrade=Cooldown
+nischitweaker.ebwizardry.upgrade.blast_upgrade=Blast
+nischitweaker.ebwizardry.upgrade.attunement_upgrade=Attunement
+nischitweaker.ebwizardry.upgrade.melee_upgrade=Melee
 
 nischitweaker.bountifulbaubles.modifier.jagged.info=§9Jagged: +2% damage
 nischitweaker.bountifulbaubles.modifier.spiked.info=§9Spiked: +4% damage
