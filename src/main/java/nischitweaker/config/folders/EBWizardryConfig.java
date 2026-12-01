@@ -80,6 +80,13 @@ public class EBWizardryConfig extends ConfigFolder {
     @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
     public boolean wizardDrops = true;
 
+    @Config.Comment("Life drain and the ring of leeching don't heal when hitting a target dummy")
+    @Config.Name("No Life Steal From Target Dummies (MixinToggle)")
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.dummylifesteal.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    @MixinConfig.CompatHandling(modid = "testdummy", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x MmmMmmMmmMmm")
+    public boolean noDummyLifeSteal = true;
+
     @Config.Comment({
             "Wands use Trinkets and Baubles mana instead of storing their own mana.",
             "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
