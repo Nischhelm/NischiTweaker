@@ -30,7 +30,7 @@ public abstract class ItemArtefactMixin_PlayerMana {
             remap = false
     )
     private static int nischitweaker_ebwizardryItemArtefact_onSpellCastPreEvent_playerMana(IManaStoringItem item, ItemStack stack, Operation<Integer> original, @Local(argsOnly = true) SpellCastEvent.Pre event) {
-        if (item instanceof ItemWand && event.getCaster() instanceof EntityPlayer) return WandMana.getWandMana((EntityPlayer) event.getCaster(), stack);
+        if (item instanceof ItemWand && event.getCaster() instanceof EntityPlayer) return WandMana.getWandMana((EntityPlayer) event.getCaster(), item, stack);
         return original.call(item, stack);
     }
 

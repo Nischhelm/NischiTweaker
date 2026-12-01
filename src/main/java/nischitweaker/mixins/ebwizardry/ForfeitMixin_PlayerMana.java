@@ -21,7 +21,7 @@ public abstract class ForfeitMixin_PlayerMana {
             remap = false
     )
     private static void nischitweaker_ebwizardryForfeit_onSpellCastPreEvent_spendPlayerMana(IManaStoringItem item, ItemStack stack, int cost, EntityLivingBase caster, Operation<Void> original) {
-        if (item instanceof ItemWand && caster instanceof EntityPlayer) WandMana.consume((EntityPlayer) caster, stack, cost);
+        if (item instanceof ItemWand && caster instanceof EntityPlayer) WandMana.consume((EntityPlayer) caster, item, stack, cost);
         else original.call(item, stack, cost, caster);
     }
 }

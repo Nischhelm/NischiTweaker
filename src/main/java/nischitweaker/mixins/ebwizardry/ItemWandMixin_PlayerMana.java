@@ -43,7 +43,7 @@ public abstract class ItemWandMixin_PlayerMana extends Item {
             remap = false
     )
     private int nischitweaker_ebwizardryItemWand_canCast_playerMana(int mana, ItemStack stack, @Local(argsOnly = true) EntityPlayer caster) {
-        return WandMana.getWandMana(caster, stack);
+        return WandMana.getWandMana(caster, (ItemWand) (Object) this, stack);
     }
 
     @WrapOperation(
@@ -52,7 +52,7 @@ public abstract class ItemWandMixin_PlayerMana extends Item {
             remap = false
     )
     private void nischitweaker_ebwizardryItemWand_cast_spendPlayerMana(ItemWand wand, ItemStack stack, int cost, EntityLivingBase caster, Operation<Void> original) {
-        WandMana.consume((EntityPlayer) caster, stack, cost);
+        WandMana.consume((EntityPlayer) caster, wand, stack, cost);
     }
 
     @ModifyExpressionValue(
@@ -60,7 +60,7 @@ public abstract class ItemWandMixin_PlayerMana extends Item {
             at = @At(value = "INVOKE", target = "Lelectroblob/wizardry/item/ItemWand;getMana(Lnet/minecraft/item/ItemStack;)I", remap = false)
     )
     private int nischitweaker_ebwizardryItemWand_onPlayerStoppedUsing_playerMana(int mana, ItemStack stack, @Local EntityPlayer player) {
-        return WandMana.getWandMana(player, stack);
+        return WandMana.getWandMana(player, (ItemWand) (Object) this, stack);
     }
 
     @WrapOperation(
@@ -68,7 +68,7 @@ public abstract class ItemWandMixin_PlayerMana extends Item {
             at = @At(value = "INVOKE", target = "Lelectroblob/wizardry/item/ItemWand;consumeMana(Lnet/minecraft/item/ItemStack;ILnet/minecraft/entity/EntityLivingBase;)V", remap = false)
     )
     private void nischitweaker_ebwizardryItemWand_hitEntity_spendPlayerMana(ItemWand wand, ItemStack stack, int cost, EntityLivingBase wielder, Operation<Void> original) {
-        if (wielder instanceof EntityPlayer) WandMana.consume((EntityPlayer) wielder, stack, cost);
+        if (wielder instanceof EntityPlayer) WandMana.consume((EntityPlayer) wielder, wand, stack, cost);
         else original.call(wand, stack, cost, wielder);
     }
 

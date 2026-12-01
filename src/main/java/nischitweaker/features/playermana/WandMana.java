@@ -10,8 +10,8 @@ import nischitweaker.util.PlayerMana;
 // converts electroblob's wizardry wand mana to trinkets and baubles mana
 public class WandMana {
     // costs get divided by how much more mana the wand could store than a novice wand without upgrades
-    public static float costToPlayerMana(ItemStack wand, float cost) {
-        int capacity = ((IManaStoringItem) wand.getItem()).getManaCapacity(wand);
+    public static float costToPlayerMana(IManaStoringItem item, ItemStack wand, float cost) {
+        int capacity = item.getManaCapacity(wand);
         return cost * ConfigHandler.ebwizardry.spellManaCostMultiplier * Tier.NOVICE.maxCharge / Math.max(capacity, 1);
     }
 
@@ -20,13 +20,13 @@ public class WandMana {
     }
 
     // the player's mana in wand mana of the given wand
-    public static int getWandMana(EntityPlayer player, ItemStack wand) {
-        float perPoint = costToPlayerMana(wand, 1);
+    public static int getWandMana(EntityPlayer player, IManaStoringItem item, ItemStack wand) {
+        float perPoint = costToPlayerMana(item, wand, 1);
         if (perPoint <= 0 || PlayerMana.isUnlimited(player)) return Integer.MAX_VALUE;
         return (int) Math.min(PlayerMana.getMana(player) / perPoint, Integer.MAX_VALUE);
     }
 
-    public static void consume(EntityPlayer player, ItemStack wand, int cost) {
-        PlayerMana.spend(player, costToPlayerMana(wand, cost));
+    public static void consume(EntityPlayer player, IManaStoringItem item, ItemStack wand, int cost) {
+        PlayerMana.spend(player, costToPlayerMana(item, wand, cost));
     }
 }

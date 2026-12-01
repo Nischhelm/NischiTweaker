@@ -23,8 +23,9 @@ public class WandManaCostPreview {
         if (!(wand.getItem() instanceof ItemWand)) return;
 
         Spell spell = WandHelper.getCurrentSpell(wand);
-        SpellModifiers modifiers = ((ItemWand) wand.getItem()).calculateModifiers(wand, player, spell);
-        float cost = WandMana.costToPlayerMana(wand, (int) (spell.getCost() * modifiers.get(SpellModifiers.COST) + 0.1F));
+        ItemWand item = (ItemWand) wand.getItem();
+        SpellModifiers modifiers = item.calculateModifiers(wand, player, spell);
+        float cost = WandMana.costToPlayerMana(item, wand, (int) (spell.getCost() * modifiers.get(SpellModifiers.COST) + 0.1F));
         if (cost > 0) ScreenOverlayEvents.instance.SyncCost(cost);
     }
 }
