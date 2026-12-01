@@ -31,7 +31,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import nischitweaker.config.ConfigHandler;
@@ -49,8 +48,9 @@ public class ItemBucketedBookWyrm extends Item {
     public static final String BUCKET_KEY = "Bucket";
     // Full entity nbt of the caught wyrm. Stats and digestion progress are read from and written to it directly
     public static final String WYRM_KEY = "Wyrm";
-    public static final String COOLDOWN_END_KEY = "CooldownEnd";
-    public static final String COOLDOWN_LENGTH_KEY = "CooldownLength";
+    // Burp cooldown of older versions, where fed levels were digested instantly
+    private static final String LEGACY_COOLDOWN_END_KEY = "CooldownEnd";
+    private static final String LEGACY_COOLDOWN_LENGTH_KEY = "CooldownLength";
 
     public ItemBucketedBookWyrm() {
         this.setMaxStackSize(1);
@@ -87,10 +87,13 @@ public class ItemBucketedBookWyrm extends Item {
         return getWyrmData(stack).getInteger("Digested");
     }
 
-    public static boolean isOnCooldown(ItemStack stack, long worldTime) {
-        NBTTagCompound tag = stack.getTagCompound();
-        if (tag == null) return false;
-        return tag.getLong(COOLDOWN_END_KEY) > worldTime;
+    public static int getDigesting(ItemStack stack) {
+        return getWyrmData(stack).getInteger("Digesting");
+    }
+
+    /** Ticks a bucketed wyrm needs to digest one level */
+    private static int getLevelDigestTicks(NBTTagCompound data) {
+        return Math.max(1, (int) (Math.max(1, data.getInteger("Digest")) * ConfigHandler.defiledlands.bookwyrmBucket.cooldownMultiplier));
     }
 
     /** Same value a Book Wyrm entity assigns to a fed book */
@@ -104,23 +107,50 @@ public class ItemBucketedBookWyrm extends Item {
 
     // ---------- Digestion ----------
 
-    /** Copy of the wyrm with the fed value added to its digested levels */
+    /** Copy of the wyrm with the fed value added to its pending levels, same as feeding the entity */
     public static ItemStack feed(ItemStack wyrmStack, int fedValue) {
         ItemStack wyrm = wyrmStack.copy();
         NBTTagCompound tag = wyrm.getTagCompound();
         if (tag == null) wyrm.setTagCompound(tag = new NBTTagCompound());
         NBTTagCompound data = tag.getCompoundTag(WYRM_KEY);
         tag.setTag(WYRM_KEY, data);
-        data.setInteger("Digested", data.getInteger("Digested") + fedValue);
+        data.setInteger("Digesting", data.getInteger("Digesting") + fedValue);
+        if (data.getInteger("DigestTimer") == 0) data.setInteger("DigestTimer", getLevelDigestTicks(data));
         return wyrm;
     }
 
-    /** Burps once (like the entity does every maxLevel digested levels) if off cooldown, books go to the player */
-    private static void tryBurp(ItemStack stack, World world, EntityPlayer player) {
-        long now = world.getTotalWorldTime();
-        NBTTagCompound tag = stack.getTagCompound();
-        if (tag == null || isOnCooldown(stack, now)) return;
+    /** Older versions digested fed levels instantly and burped with a cooldown, their digested backlog becomes pending levels */
+    private static void convertLegacy(NBTTagCompound tag) {
+        if (!tag.hasKey(LEGACY_COOLDOWN_END_KEY)) return;
+        tag.removeTag(LEGACY_COOLDOWN_END_KEY);
+        tag.removeTag(LEGACY_COOLDOWN_LENGTH_KEY);
         NBTTagCompound data = tag.getCompoundTag(WYRM_KEY);
+        int backlog = data.getInteger("Digested");
+        if (backlog <= 0) return;
+        data.setInteger("Digesting", data.getInteger("Digesting") + backlog);
+        data.setInteger("Digested", 0);
+        if (data.getInteger("DigestTimer") == 0) data.setInteger("DigestTimer", getLevelDigestTicks(data));
+    }
+
+    /** Same as EntityBookWyrm#onLivingUpdate: digests one level per digest time, burps every maxLevel digested levels, books go to the player */
+    private static void digest(ItemStack stack, World world, EntityPlayer player) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null) return;
+        convertLegacy(tag);
+        NBTTagCompound data = tag.getCompoundTag(WYRM_KEY);
+        int digesting = data.getInteger("Digesting");
+        int timer = data.getInteger("DigestTimer");
+        if (digesting > 0 && timer > 0) {
+            timer--;
+            if (timer <= 0) {
+                data.setInteger("Digested", data.getInteger("Digested") + 1);
+                digesting--;
+                data.setInteger("Digesting", digesting);
+                if (digesting > 0) timer = getLevelDigestTicks(data);
+            }
+            data.setInteger("DigestTimer", timer);
+        }
+
         int maxLevel = getMaxLevel(stack);
         int digested = data.getInteger("Digested");
         if (digested < maxLevel) return;
@@ -128,10 +158,6 @@ public class ItemBucketedBookWyrm extends Item {
         data.setInteger("Digested", digested - maxLevel);
         for (ItemStack book : burp(world.rand, maxLevel, data.getBoolean("Golden")))
             if (!player.inventory.addItemStackToInventory(book)) player.dropItem(book, false);
-
-        int length = (int) (maxLevel * getDigestTime(stack) * ConfigHandler.defiledlands.bookwyrmBucket.cooldownMultiplier);
-        tag.setLong(COOLDOWN_END_KEY, now + length);
-        tag.setInteger(COOLDOWN_LENGTH_KEY, length);
 
         world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_CHICKEN_EGG, SoundCategory.PLAYERS, 1.0F, (world.rand.nextFloat() - world.rand.nextFloat()) * 0.2F + 1.0F);
         world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.PLAYERS, 1.0F, 1.0F);
@@ -181,11 +207,11 @@ public class ItemBucketedBookWyrm extends Item {
     public void onUpdate(ItemStack stack, World world, Entity entity, int slot, boolean isSelected) {
         if (world.isRemote || !(entity instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) entity;
-        // Config chance is per minute, digesting wyrms (on cooldown or with a pending burp) stay put
-        boolean digesting = isOnCooldown(stack, world.getTotalWorldTime()) || getDigested(stack) >= getMaxLevel(stack);
+        // Config chance is per minute, digesting wyrms stay put
+        boolean digesting = getDigesting(stack) > 0 || getDigested(stack) >= getMaxLevel(stack);
         boolean canEscape = !digesting && !ConfigHandler.defiledlands.bookwyrmBucket.escapeDimensionBlacklist.contains(world.provider.getDimension());
         if (canEscape && world.rand.nextFloat() < ConfigHandler.defiledlands.bookwyrmBucket.escapeChance / 1200F && escape(stack, world, player)) return;
-        tryBurp(stack, world, player);
+        digest(stack, world, player);
     }
 
     // ---------- Release ----------
@@ -195,13 +221,6 @@ public class ItemBucketedBookWyrm extends Item {
         NBTTagCompound data = getWyrmData(stack).copy();
         data.removeTag("UUIDMost");
         data.removeTag("UUIDLeast");
-        // Entity burps every tick while Digested >= MaxLvl, so hand the backlog back as pending levels to keep its pacing
-        int backlog = data.getInteger("Digested");
-        if (backlog > 0) {
-            data.setInteger("Digesting", data.getInteger("Digesting") + backlog);
-            data.setInteger("Digested", 0);
-            data.setInteger("DigestTimer", Math.max(1, data.getInteger("Digest")));
-        }
         Entity wyrm = EntityList.createEntityFromNBT(data, world);
         if (wyrm == null) return null;
         wyrm.setLocationAndAngles(x, y, z, MathHelper.wrapDegrees(world.rand.nextFloat() * 360.0F), 0.0F);
@@ -266,37 +285,30 @@ public class ItemBucketedBookWyrm extends Item {
             tooltip.add(TextFormatting.GRAY + I18n.format(base + "digested", getDigested(stack)));
             if (isGolden(stack)) tooltip.add(TextFormatting.GOLD + I18n.format(base + "golden"));
         }
-        long remaining = getCooldownRemaining(stack);
-        if (remaining > 0) tooltip.add(TextFormatting.DARK_PURPLE + I18n.format("item.nischitweaker.bucketed_bookwyrm.cooldown", (remaining + 19) / 20));
+        if (getDigesting(stack) > 0) {
+            NBTTagCompound data = getWyrmData(stack);
+            int remaining = data.getInteger("DigestTimer") + (getDigesting(stack) - 1) * getLevelDigestTicks(data);
+            tooltip.add(TextFormatting.DARK_PURPLE + I18n.format("item.nischitweaker.bucketed_bookwyrm.digesting", (remaining + 19) / 20));
+        }
         tooltip.add(TextFormatting.WHITE + I18n.format("item.nischitweaker.bucketed_bookwyrm.tooltip"));
     }
 
     @Override
     public boolean showDurabilityBar(ItemStack stack) {
-        return getCooldownRemaining(stack) > 0;
+        return getDigesting(stack) > 0;
     }
 
+    // Progress towards the next burp
     @Override
     public double getDurabilityForDisplay(ItemStack stack) {
-        NBTTagCompound tag = stack.getTagCompound();
-        int length = tag == null ? 0 : tag.getInteger(COOLDOWN_LENGTH_KEY);
-        return length <= 0 ? 0 : (double) getCooldownRemaining(stack) / length;
+        NBTTagCompound data = getWyrmData(stack);
+        double levelProgress = 1 - (double) data.getInteger("DigestTimer") / getLevelDigestTicks(data);
+        return 1 - MathHelper.clamp((getDigested(stack) + Math.max(0, levelProgress)) / getMaxLevel(stack), 0, 1);
     }
 
-    private static long getCooldownRemaining(ItemStack stack) {
-        NBTTagCompound tag = stack.getTagCompound();
-        if (tag == null || !tag.hasKey(COOLDOWN_END_KEY)) return 0;
-        if (FMLCommonHandler.instance().getSide() != Side.CLIENT) return 0;
-        long now = ClientWorldTime.get();
-        return now < 0 ? 0 : Math.max(0, tag.getLong(COOLDOWN_END_KEY) - now);
-    }
-
-    // Separate class so the client world type is only loaded on clients
-    @SideOnly(Side.CLIENT)
-    private static class ClientWorldTime {
-        private static long get() {
-            World world = Minecraft.getMinecraft().world;
-            return world == null ? -1 : world.getTotalWorldTime();
-        }
+    // Digestion changes the nbt every tick
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || oldStack.getItem() != newStack.getItem();
     }
 }

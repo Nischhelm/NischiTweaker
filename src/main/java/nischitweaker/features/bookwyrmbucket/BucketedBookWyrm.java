@@ -75,10 +75,6 @@ public class BucketedBookWyrm {
 
         NBTTagCompound data = new NBTTagCompound();
         if (!wyrm.writeToNBTAtomically(data)) return ItemStack.EMPTY;
-        // Bucketed wyrms digest instantly, pending levels count as digested
-        data.setInteger("Digested", data.getInteger("Digested") + data.getInteger("Digesting"));
-        data.setInteger("Digesting", 0);
-        data.setInteger("DigestTimer", 0);
 
         ItemStack bucketCopy = bucket.copy();
         bucketCopy.setCount(1);

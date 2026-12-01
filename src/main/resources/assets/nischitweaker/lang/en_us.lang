@@ -6,7 +6,7 @@ nischitweaker.msg.fearincapacitates=Fear incapacitates you
 
 item.nischitweaker.bucketed_bookwyrm.name=Book Wyrm in a Bucket
 item.nischitweaker.bucketed_bookwyrm_golden.name=Golden Book Wyrm in a Bucket
-item.nischitweaker.bucketed_bookwyrm.cooldown=Digesting for %ss
+item.nischitweaker.bucketed_bookwyrm.digesting=Digesting for %ss
 item.nischitweaker.bucketed_bookwyrm.tooltip=Feed enchanted books in a crafting grid.
 item.nischitweaker.bucketed_bookwyrm.escaped=Your Book Wyrm hopped out of its bucket!
 

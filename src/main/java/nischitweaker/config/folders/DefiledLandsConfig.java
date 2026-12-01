@@ -21,7 +21,7 @@ public class DefiledLandsConfig extends ConfigFolder {
 
         @Config.Comment({
                 "Adds a Book Wyrm in a Bucket. Right click an adult Book Wyrm with an empty bucket (see \"Book Wyrm Bucket Item\") to catch it.",
-                "Feed it enchanted books in a crafting grid. While in a player inventory, it burps out new enchanted books into the inventory, then needs to digest for a while.",
+                "Feed it enchanted books in a crafting grid. While in a player inventory, it digests them like a Book Wyrm entity and burps out new enchanted books into the inventory.",
                 "Sneak + right click a block to release it again."
         })
         @Config.Name("Enable Book Wyrm in a Bucket")
@@ -39,7 +39,7 @@ public class DefiledLandsConfig extends ConfigFolder {
         public String bucketItem = "minecraft:bucket";
 
         @Config.Comment({
-                "Cooldown after a bucketed Book Wyrm burps out books is its enchanting level * its digest time (in ticks) * this multiplier.",
+                "A bucketed Book Wyrm needs its digest time (in ticks) * this multiplier to digest one level.",
                 "With a multiplier of 1 this matches the speed of a Book Wyrm entity."
         })
         @Config.Name("Cooldown Multiplier")
