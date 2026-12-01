@@ -5,6 +5,9 @@ import net.minecraftforge.common.config.Config;
 import nischitweaker.config.ConfigFolder;
 import nischitweaker.features.bookwyrmbucket.BucketedBookWyrm;
 
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 public class DefiledLandsConfig extends ConfigFolder {
 
     @Config.Name("Book Wyrm in a Bucket")
@@ -58,6 +61,11 @@ public class DefiledLandsConfig extends ConfigFolder {
         @Config.RangeDouble(min = 0, max = 1)
         @Order(5)
         public float escapeChance = 0.01F;
+
+        @Config.Comment("Dimension ids in which bucketed Book Wyrms never hop out of their bucket")
+        @Config.Name("Escape Dimension Blacklist")
+        @Order(6)
+        public Set<Integer> escapeDimensionBlacklist = new LinkedHashSet<>();
 
         @Override
         protected void updateConfig() {

@@ -183,7 +183,8 @@ public class ItemBucketedBookWyrm extends Item {
         EntityPlayer player = (EntityPlayer) entity;
         // Config chance is per minute, digesting wyrms (on cooldown or with a pending burp) stay put
         boolean digesting = isOnCooldown(stack, world.getTotalWorldTime()) || getDigested(stack) >= getMaxLevel(stack);
-        if (!digesting && world.rand.nextFloat() < ConfigHandler.defiledlands.bookwyrmBucket.escapeChance / 1200F && escape(stack, world, player)) return;
+        boolean canEscape = !digesting && !ConfigHandler.defiledlands.bookwyrmBucket.escapeDimensionBlacklist.contains(world.provider.getDimension());
+        if (canEscape && world.rand.nextFloat() < ConfigHandler.defiledlands.bookwyrmBucket.escapeChance / 1200F && escape(stack, world, player)) return;
         tryBurp(stack, world, player);
     }
 
