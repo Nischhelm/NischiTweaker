@@ -3,7 +3,8 @@ package nischitweaker.mixins.srparasites;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPAdapted;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
+import nischitweaker.util.CylindricalDespawnHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -17,6 +18,7 @@ public abstract class EntityParasiteBaseMixin_CylindricalDespawn {
             at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;posY:D", ordinal = 0)
     )
     private double nischitweaker_ignorePlayerY(double original) {
-        return ((Entity) (Object) this).posY;
+        EntityLiving entity = (EntityLiving) (Object) this;
+        return CylindricalDespawnHelper.hasCylindricalDespawn(entity) ? entity.posY : original;
     }
 }

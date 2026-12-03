@@ -10,6 +10,7 @@ import nischitweaker.Tags;
 import nischitweaker.config.ConfigFolder;
 import nischitweaker.config.ConfigHandler;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -105,6 +106,12 @@ public class VanillaConfig extends ConfigFolder {
     public boolean cylindricalDespawn = false;
 
     @Config.Comment({
+            "Creature types that use the cylindrical despawn distance. Vanilla types are MONSTER, CREATURE, AMBIENT and WATER_CREATURE"
+    })
+    @Config.Name("Cylindrical Despawn Creature Types")
+    public Set<String> cylindricalDespawnCreatureTypes = new LinkedHashSet<>(Collections.singletonList("MONSTER"));
+
+    @Config.Comment({
             "Items that can be eaten - without restoring hunger.",
             "Only works for items that can't be used with right click already.",
             "Empty list to disable mixin (requires restart)"
@@ -122,6 +129,10 @@ public class VanillaConfig extends ConfigFolder {
             Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(name.trim()));
             if (item != null) edibleItems.add(item);
         }
+    }
+
+    public boolean hasCylindricalDespawn(String creatureTypeName) {
+        return cylindricalDespawnCreatureTypes.contains(creatureTypeName);
     }
 
     public boolean isEdible(Item item) {
