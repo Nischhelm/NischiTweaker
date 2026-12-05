@@ -133,6 +133,7 @@ dependencies {
     implementation fg.deobf("curse.maven:defiledlands-273502:2835318")
     implementation fg.deobf("curse.maven:creeper-confetti-222548:2506542")
     implementation fg.deobf("curse.maven:better-survival-mod-260360:5729552")
+    implementation fg.deobf("curse.maven:aquaacrobatics-321792:5225456")
     //curseforge jars have a duplicate entry that breaks deobf
     compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.709")
     compileOnly fg.deobf("CraftTweaker2:CraftTweaker2-API:4.1.20.709")

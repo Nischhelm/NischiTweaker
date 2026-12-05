@@ -177,6 +177,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Waystones")
 	public static WaystonesConfig waystones = new WaystonesConfig();
 
+	@Config.Name("Aqua Acrobatics")
+	public static AquaAcrobaticsConfig aquaacrobatics = new AquaAcrobaticsConfig();
+
 	@Config.Name("Minecraft")
 	public static VanillaConfig vanilla = new VanillaConfig();
 

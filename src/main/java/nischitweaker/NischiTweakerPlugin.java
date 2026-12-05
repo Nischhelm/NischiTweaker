@@ -3,6 +3,7 @@ package nischitweaker;
 import fermiumbooter.util.FermiumJarScanner;
 import net.minecraft.launchwrapper.Launch;
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
+import nischitweaker.asm.AquaAcrobaticsSwimTransformer;
 import nischitweaker.asm.zenutils.ConfigAnytimeClassTransformer;
 import nischitweaker.asm.indev.bloodmoon.BloodmoonDevMappingsTransformer;
 import nischitweaker.asm.DistantHorizonsMixinConnectorTransformer;
@@ -30,7 +31,8 @@ public class NischiTweakerPlugin implements IFMLLoadingPlugin {
 	@Override
 	public String[] getASMTransformerClass() {
 		return new String[]{
-				EnchanterToolsClassTransformer.class.getName()
+				EnchanterToolsClassTransformer.class.getName(),
+				AquaAcrobaticsSwimTransformer.class.getName()
 		};
 	}
 	
