@@ -1,5 +1,6 @@
 package nischitweaker.asm.zenutils;
 
+import fermiumbooter.util.FermiumJarScanner;
 import meldexun.asmutil2.ASMUtil;
 import meldexun.asmutil2.HashMapClassNodeClassTransformer;
 import meldexun.asmutil2.IClassTransformerRegistry;
@@ -18,6 +19,8 @@ public class ConfigAnytimeClassTransformer extends HashMapClassNodeClassTransfor
         // Replace ConfigAnytime.register(class) by zenutils internal
         // ConfigAnytimeAnytime.register(class, null)
         for (String className : ConfigHandler.zenUtils.configAnytimeClassPatches) {
+            // ZenUtils 1.28.7+ uses ConfigAnytimeAnytime for its own config
+            if (className.equals("youyihj.zenutils.impl.core.Configuration") && FermiumJarScanner.isModVersionInRange("zenutils", "[1.28.7,)")) continue;
             registry.add(className, "<clinit>", ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS, method -> {
                 try {
                     MethodInsnNode register = ASMUtil.first(method).methodInsn("com/cleanroommc/configanytime/ConfigAnytime","register", "(Ljava/lang/Class;)V").find();
