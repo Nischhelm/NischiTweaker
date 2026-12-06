@@ -25,7 +25,7 @@ import nischitweaker.network.PacketHandler;
         version = Tags.VERSION,
         name = Tags.NAME,
         dependencies =
-                "required-after:fermiumbooter@[1.6.0,);" +
+                "required-after:fermiumbooter@[1.7.0,);" +
                 "required:betterconfig@[1.3.0,)",
         acceptableRemoteVersions = "*"
 )
