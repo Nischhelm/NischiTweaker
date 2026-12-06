@@ -23,8 +23,8 @@ public class EBWizardryConfig extends ConfigFolder {
     }
 
     @Config.Comment({
-            "Wizards don't sell or drop wizard armor, wizard armor can't be charged with mana flasks",
-            "and its imbuement altar recipes are hidden from JEI"
+            "Wizards don't sell or drop wizard armor, it can't be crafted, can't be charged with mana flasks",
+            "and its imbuement altar recipes are hidden from JEI. Magic silk can't be crafted and is hidden from JEI"
     })
     @Config.Name(DISABLE_ARMOR)
     public boolean disableArmor = true;

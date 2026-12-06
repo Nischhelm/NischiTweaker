@@ -6,6 +6,7 @@ import mezz.jei.api.JEIPlugin;
 import mezz.jei.api.recipe.IRecipeCategoryRegistration;
 import net.minecraftforge.fml.common.Loader;
 import nischitweaker.config.ConfigHandler;
+import nischitweaker.jei.ebwizardry.WizardryJeiPlugin;
 import nischitweaker.jei.qualitytools.QTJeiPlugin;
 
 import java.util.ArrayList;
@@ -20,6 +21,7 @@ public class JeiPlugin implements IModPlugin {
     public JeiPlugin() {
         //Compat plugins only get instantiated if their mod is loaded, so their classes don't get loaded otherwise
         if (ConfigHandler.qualitytools.jeiReforgingCategory && Loader.isModLoaded("qualitytools")) plugins.add(new QTJeiPlugin());
+        if (ConfigHandler.ebwizardry.disableArmor && Loader.isModLoaded("ebwizardry")) plugins.add(new WizardryJeiPlugin());
     }
 
     @Override

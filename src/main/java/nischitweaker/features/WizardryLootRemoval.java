@@ -48,7 +48,11 @@ public class WizardryLootRemoval {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRecipeRegister(RegistryEvent.Register<IRecipe> event) {
+        IForgeRegistryModifiable<IRecipe> registry = (IForgeRegistryModifiable<IRecipe>) event.getRegistry();
         if(ConfigHandler.ebwizardry.disableScrolls)
-            ((IForgeRegistryModifiable<IRecipe>) event.getRegistry()).remove(new ResourceLocation("ebwizardry", "blank_scroll"));
+            registry.remove(new ResourceLocation("ebwizardry", "blank_scroll"));
+        if(ConfigHandler.ebwizardry.disableArmor)
+            for(String recipe : new String[]{"wizard_hat", "wizard_robe", "wizard_leggings", "wizard_boots", "magic_silk"})
+                registry.remove(new ResourceLocation("ebwizardry", recipe));
     }
 }
