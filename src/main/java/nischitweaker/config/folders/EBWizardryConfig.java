@@ -10,24 +10,56 @@ import nischitweaker.Tags;
 import nischitweaker.config.ConfigFolder;
 import nischitweaker.config.ConfigHandler;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.*;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class EBWizardryConfig extends ConfigFolder {
+    public static final String NAME = "Electroblob's Wizardry";
+    public static final String DIR = ConfigHandler.ROOT + "." + NAME;
 
     static {
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.ebwizardry.json", () -> true, "ebwizardry");
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.ebwizardry.unbreakableblocks.json", () -> ConfigHandler.ebwizardry.wizardryUnbreakableBlocks, "ebwizardry");
     }
 
-    //TODO: add complete feature toggles for armor, armor upgrades, scrolls etc so this is not so dispersed
-    @Config.Comment("Remove various wizard trades (arcane tomes, armor, wand upgrades)")
-    @Config.Name("Modify Wizard Trades (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.wizardtrades.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    public boolean modifyWizardTrades = true;
+    @Config.Comment({
+            "Wizards don't sell or drop wizard armor, wizard armor can't be charged with mana flasks",
+            "and its imbuement altar recipes are hidden from JEI"
+    })
+    @Config.Name(DISABLE_ARMOR)
+    public boolean disableArmor = true;
+    public static final String DISABLE_ARMOR = "Disable Wizard Armor (MixinToggle)";
+
+    @Config.Comment("Wizards don't sell arcane tomes")
+    @Config.Name(DISABLE_TOME_TRADES)
+    public boolean disableTomeTrades = true;
+    public static final String DISABLE_TOME_TRADES = "Disable Arcane Tome Trades (MixinToggle)";
+
+    @Config.Comment("Wizards don't sell wand upgrades")
+    @Config.Name(DISABLE_UPGRADE_TRADES)
+    public boolean disableUpgradeTrades = true;
+    public static final String DISABLE_UPGRADE_TRADES = "Disable Wand Upgrade Trades (MixinToggle)";
+
+    @Config.Comment("Wizards and evil wizards don't drop their wand")
+    @Config.Name(DISABLE_WAND_DROPS)
+    public boolean disableWandDrops = true;
+    public static final String DISABLE_WAND_DROPS = "Disable Wizard Wand Drops (MixinToggle)";
+
+    @Config.Comment({
+            "Armor upgrades can't be put into the arcane workbench to upgrade wizard armor,",
+            "they don't generate in wizardry chests and their workbench recipes are hidden from JEI"
+    })
+    @Config.Name(DISABLE_ARMOR_UPGRADES)
+    public boolean disableArmorUpgrades = true;
+    public static final String DISABLE_ARMOR_UPGRADES = "Disable Armor Upgrades (MixinToggle)";
+
+    @Config.Comment({
+            "Blank scrolls can't be turned into spell scrolls in the arcane workbench,",
+            "spell scrolls don't generate in chests and their workbench recipes are hidden from JEI"
+    })
+    @Config.Name(DISABLE_SCROLLS)
+    public boolean disableScrolls = true;
+    public static final String DISABLE_SCROLLS = "Disable Spell Scrolls (MixinToggle)";
 
     @Config.Comment("Set arcane tome max stack size to 16")
     @Config.Name("Arcane Tome Stack Size (MixinToggle)")
@@ -47,38 +79,12 @@ public class EBWizardryConfig extends ConfigFolder {
     @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
     public boolean wandUpgradeTooltip = true;
 
-    @Config.Comment("Remove scroll and armor upgrade recipes from JEI")
-    @Config.Name("Disable Scroll & Armor Upgrade JEI Recipes (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeiworkbench.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    @MixinConfig.CompatHandling(modid = "jei", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x JEI")
-    public boolean jeiWorkbenchRecipes = true;
-
-    @Config.Comment("Remove armor recipes from JEI imbuement altar category")
-    @Config.Name("JEI Imbuement Recipes (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeiimbuement.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    @MixinConfig.CompatHandling(modid = "jei", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x JEI")
-    public boolean jeiImbuementRecipes = true;
-
     @Config.Comment("Remove ebwizardry enchantment info pages from JEI")
     @Config.Name("Remove Enchantments from JEI (MixinToggle)")
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeienchantments.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
     @MixinConfig.CompatHandling(modid = "jei", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x JEI")
     public boolean jeiEnchantmentInfo = true;
-
-    @Config.Comment("Remove mana flask charging recipes for wizard armor")
-    @Config.Name("Disable Armor Charging (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.disablearmorcharging.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    public boolean armourJeiRegistration = true;
-
-    @Config.Comment("Disable armor and wand drops from wizards and evil wizards")
-    @Config.Name("Disable Wizard Gear Drops (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.wizarddrops.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    public boolean wizardDrops = true;
 
     @Config.Comment("Life drain and the ring of leeching don't heal when hitting a target dummy")
     @Config.Name("No Life Steal From Target Dummies (MixinToggle)")
@@ -118,6 +124,14 @@ public class EBWizardryConfig extends ConfigFolder {
             "minecraft:chest"
     ));
 
+    @Config.Comment({
+            "Loot that can generate in wizardry chests (including the loot it adds to dungeons and jungle temple dispensers).",
+            "Removing a category removes it from all of them, the rest of their loot stays.",
+            "Loot disabled by the toggles above is removed regardless."
+    })
+    @Config.Name("Chest Loot")
+    public Set<String> chestLoot = new LinkedHashSet<>(CHEST_LOOT_CATEGORIES.keySet());
+
     private final Set<Block> unbreakableBlocks = new HashSet<>();
 
     public EBWizardryConfig() {
@@ -135,5 +149,28 @@ public class EBWizardryConfig extends ConfigFolder {
 
     public boolean isWizardryUnbreakable(Block block) {
         return unbreakableBlocks.contains(block);
+    }
+
+    public static final Map<String, List<String>> CHEST_LOOT_CATEGORIES = new LinkedHashMap<>();
+    static {
+        chestLootCategory("wizard armor", "ebwizardry:subsets/wizard_armour");
+        chestLootCategory("armor upgrades", "ebwizardry:subsets/armour_upgrades");
+        chestLootCategory("wand upgrades", "ebwizardry:subsets/wand_upgrades");
+        chestLootCategory("arcane tomes", "ebwizardry:subsets/arcane_tomes");
+        chestLootCategory("uncommon artefacts", "ebwizardry:subsets/uncommon_artefacts");
+        chestLootCategory("rare artefacts", "ebwizardry:subsets/rare_artefacts");
+        chestLootCategory("epic artefacts", "ebwizardry:subsets/epic_artefacts");
+        chestLootCategory("spell books", "ebwizardry:spell_book");
+        chestLootCategory("ruined spell books", "ebwizardry:ruined_spell_book");
+        chestLootCategory("spell scrolls", "ebwizardry:scroll");
+        chestLootCategory("identification scrolls", "ebwizardry:identification_scroll");
+        chestLootCategory("bombs", "ebwizardry:firebomb", "ebwizardry:poison_bomb", "ebwizardry:smoke_bomb", "ebwizardry:spark_bomb");
+        chestLootCategory("crystals", "ebwizardry:magic_crystal", "ebwizardry:crystal_shard", "ebwizardry:subsets/elemental_crystals", "ebwizardry:grand_crystal");
+        chestLootCategory("astral diamonds", "ebwizardry:astral_diamond");
+        chestLootCategory("purifying elixirs", "ebwizardry:purifying_elixir");
+    }
+
+    private static void chestLootCategory(String name, String... entries) {
+        CHEST_LOOT_CATEGORIES.put(name, Arrays.asList(entries));
     }
 }

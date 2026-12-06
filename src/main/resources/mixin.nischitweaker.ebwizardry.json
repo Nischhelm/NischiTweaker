@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "ebwizardry.ArcaneWorkbenchRecipeCategoryMixin_ArmorUpgrades",
+    "ebwizardry.ArcaneWorkbenchRecipeCategoryMixin_Scrolls",
+    "ebwizardry.ContainerArcaneWorkbenchMixin_ArmorUpgrades",
+    "ebwizardry.EntityEvilWizardMixin_ArmorDrops",
+    "ebwizardry.EntityEvilWizardMixin_WandDrops",
+    "ebwizardry.EntityWizardMixin_ArmorDrops",
+    "ebwizardry.EntityWizardMixin_ArmorTrades",
+    "ebwizardry.EntityWizardMixin_TomeTrades",
+    "ebwizardry.EntityWizardMixin_UpgradeTrades",
+    "ebwizardry.EntityWizardMixin_WandDrops",
+    "ebwizardry.ImbuementAltarRecipeCategoryMixin",
+    "ebwizardry.ItemBlankScrollMixin",
+    "ebwizardry.ItemWizardArmourMixin",
+    "ebwizardry.ItemWizardArmourMixin_ArmorUpgrades",
+    "ebwizardry.TileEntityArcaneWorkbenchMixin_ArmorUpgrades"
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
+}

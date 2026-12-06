@@ -22,6 +22,8 @@ import org.apache.maven.artifact.versioning.ArtifactVersion;
 )
 @LoadEarly
 public class ConfigHandler extends ConfigFolder {
+	@Config.Ignore
+	public static final String ROOT = "general";
 	private static final ConfigHandler mainFolder = new ConfigHandler();
 
 	@Config.Name("In Control!")
@@ -54,7 +56,7 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Scape and Run: Parasites")
 	public static SRParasitesConfig srparasites = new SRParasitesConfig();
 
-	@Config.Name("Electroblob's Wizardry")
+	@Config.Name(EBWizardryConfig.NAME)
 	public static EBWizardryConfig ebwizardry = new EBWizardryConfig();
 
 	@Config.Name("Locks")

@@ -3,7 +3,10 @@ package nischitweaker.config;
 import meldexun.betterconfig.api.ConfigMigrationHelper;
 import meldexun.betterconfig.api.tree.IConfigCategory;
 import meldexun.betterconfig.api.tree.IConfigContext;
+import meldexun.betterconfig.api.tree.IConfigElement;
+import meldexun.betterconfig.api.tree.IConfigValue;
 import nischitweaker.Tags;
+import nischitweaker.config.folders.EBWizardryConfig;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 
@@ -16,6 +19,7 @@ public class ConfigMigrator {
 		if(general.getElements().isEmpty() && general.getSubCategories().isEmpty()) return;
 		if(versionBelow(fileVersion, "1.1")) migrateTo1_1(general); // cfg version 1.0 was used up to mod version 1.1.2.2
 		if(versionBelow(fileVersion, "1.2")) migrateTo1_2(general); // cfg version 1.1 was used up to mod version 1.2.1
+		if(versionBelow(fileVersion, "1.3")) migrateTo1_3(general, context); // cfg version 1.2 was used up to mod version 1.3.0.1
 	}
 
 	private static <T extends IConfigContext<T>> void migrateTo1_1(IConfigCategory<T> general) {
@@ -93,6 +97,42 @@ public class ConfigMigrator {
 			Tags.LOGGER.error("Config migration to 1.2 failed", e);
 			throw new RuntimeException("Config migration to 1.2 failed", e);
 		}
+	}
+
+	// wizardry toggles were regrouped by feature, a new toggle is off if any of the toggles it replaces was off
+	private static <T extends IConfigContext<T>> void migrateTo1_3(IConfigCategory<T> general, T context) {
+		try {
+			IConfigCategory<T> wizardry = general.getSubCategories().get(EBWizardryConfig.NAME);
+			if(wizardry != null) {
+				String trades = "Modify Wizard Trades (MixinToggle)";
+				String workbenchJei = "Disable Scroll & Armor Upgrade JEI Recipes (MixinToggle)";
+				String drops = "Disable Wizard Gear Drops (MixinToggle)";
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_ARMOR, trades, drops, "JEI Imbuement Recipes (MixinToggle)", "Disable Armor Charging (MixinToggle)");
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_TOME_TRADES, trades);
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_UPGRADE_TRADES, trades);
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_WAND_DROPS, drops);
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_ARMOR_UPGRADES, workbenchJei);
+				mergeToggles(wizardry, context, EBWizardryConfig.DISABLE_SCROLLS, workbenchJei);
+			}
+		} catch (Exception e) {
+			Tags.LOGGER.error("Config migration to 1.3 failed", e);
+			throw new RuntimeException("Config migration to 1.3 failed", e);
+		}
+	}
+
+	private static <T extends IConfigContext<T>> void mergeToggles(IConfigCategory<T> category, T context, String newName, String... oldNames) {
+		boolean anyPresent = false;
+		boolean allOn = true;
+		for(String oldName : oldNames) {
+			IConfigElement<T> element = category.getElements().get(oldName);
+			if(!(element instanceof IConfigValue)) continue;
+			anyPresent = true;
+			if("false".equalsIgnoreCase(((IConfigValue<T>) element).getValue().trim())) allOn = false;
+		}
+		if(!anyPresent || category.getElements().containsKey(newName)) return;
+		IConfigValue<T> value = context.createValue();
+		value.setValue(String.valueOf(allOn));
+		category.getElements().put(newName, value);
 	}
 
 	// ConfigMigrationHelper throws if the old name isn't in the file
