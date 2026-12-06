@@ -3,8 +3,11 @@ package nischitweaker.mixins.battletowers;
 import atomicstryker.battletowers.common.AS_BattleTowersCore;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.BattleTowersConfig;
 import nischitweaker.features.BattleTowersConfigFix;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,6 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.io.File;
 
 @Mixin(AS_BattleTowersCore.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = BattleTowersConfig.DIR, defaultEnabled = true,
+        name = BattleTowersConfig.CONFIG_FIX
+)
 public abstract class AS_BattleTowersCoreMixin_Config {
 
     @Shadow(remap = false) public Configuration configuration;

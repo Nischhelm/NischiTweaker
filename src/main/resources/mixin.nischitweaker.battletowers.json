@@ -1,12 +1,17 @@
 {
   "required": true,
   "package": "nischitweaker.mixins",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
   "refmap": "mixins.nischitweaker.refmap.json",
   "compatibilityLevel": "JAVA_8",
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
     "battletowers.AS_BattleTowersCoreMixin_Config",
+    "battletowers.ChestAttackedPacketMixin",
     "battletowers.WorldGenHandlerMixin_Config"
-  ]
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
 }

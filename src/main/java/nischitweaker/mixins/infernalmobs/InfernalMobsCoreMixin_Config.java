@@ -4,9 +4,12 @@ import atomicstryker.infernalmobs.common.InfernalMobsCore;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.InfernalMobsConfig;
 import nischitweaker.features.InfernalMobsConfigFix;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,6 +20,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.io.File;
 
 @Mixin(InfernalMobsCore.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = InfernalMobsConfig.DIR, defaultEnabled = true,
+        name = InfernalMobsConfig.CONFIG_FIX
+)
 public abstract class InfernalMobsCoreMixin_Config {
 
     @Shadow(remap = false) public Configuration config;

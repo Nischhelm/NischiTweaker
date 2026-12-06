@@ -62,7 +62,7 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Locks")
 	public static LocksConfig locks = new LocksConfig();
 
-	@Config.Name("Infernal Mobs")
+	@Config.Name(InfernalMobsConfig.NAME)
 	public static InfernalMobsConfig infernalmobs = new InfernalMobsConfig();
 
 	@Config.Name("Varied Commodities")
@@ -152,7 +152,7 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Spartan Weaponry")
 	public static SpartanWeaponryConfig spartanweaponry = new SpartanWeaponryConfig();
 
-	@Config.Name("Battle Towers")
+	@Config.Name(BattleTowersConfig.NAME)
 	public static BattleTowersConfig battletowers = new BattleTowersConfig();
 
 	@Config.Name("Multi Mine")
