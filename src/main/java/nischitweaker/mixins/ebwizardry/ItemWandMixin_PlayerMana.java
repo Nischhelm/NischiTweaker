@@ -10,12 +10,15 @@ import electroblob.wizardry.constants.Constants;
 import electroblob.wizardry.item.ItemWand;
 import electroblob.wizardry.registry.WizardryItems;
 import electroblob.wizardry.util.WandHelper;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.EBWizardryConfig;
 import nischitweaker.features.playermana.WandMana;
 import nischitweaker.util.PlayerMana;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,6 +28,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // wands don't store mana anymore, they always count as full and spells use the player's mana
 @Mixin(ItemWand.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = EBWizardryConfig.DIR, defaultEnabled = false,
+        name = EBWizardryConfig.WANDS_USE_PLAYER_MANA
+)
+@MixinConfig.CompatHandling(modid = "xat", desired = true, warnIngame = false, reason = "Requires mod to properly function")
 public abstract class ItemWandMixin_PlayerMana extends Item {
 
     @ModifyReturnValue(method = "getMana", at = @At("RETURN"), remap = false)

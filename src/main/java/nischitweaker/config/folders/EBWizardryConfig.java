@@ -19,7 +19,6 @@ public class EBWizardryConfig extends ConfigFolder {
 
     static {
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.ebwizardry.json", () -> true, "ebwizardry");
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.ebwizardry.unbreakableblocks.json", () -> ConfigHandler.ebwizardry.wizardryUnbreakableBlocks, "ebwizardry");
     }
 
     @Config.Comment({
@@ -62,48 +61,39 @@ public class EBWizardryConfig extends ConfigFolder {
     public static final String DISABLE_SCROLLS = "Disable Spell Scrolls (MixinToggle)";
 
     @Config.Comment("Set arcane tome max stack size to 16")
-    @Config.Name("Arcane Tome Stack Size (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.arcanetomestacksize.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    @Config.Name(ARCANE_TOME_STACK_SIZE)
     public boolean arcaneTomeStackSize = true;
+    public static final String ARCANE_TOME_STACK_SIZE = "Arcane Tome Stack Size (MixinToggle)";
 
     @Config.Comment("Arcane workbench spell book slots don't accept spells of a higher tier than the wand")
-    @Config.Name("Limit Spell Books To Wand Tier (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.spellbooktier.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    @Config.Name(SPELL_BOOK_WAND_TIER)
     public boolean spellBookWandTier = true;
+    public static final String SPELL_BOOK_WAND_TIER = "Limit Spell Books To Wand Tier (MixinToggle)";
 
     @Config.Comment("Show the applied upgrades in the wand tooltip")
-    @Config.Name("Wand Upgrade Tooltip (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.upgradetooltip.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
+    @Config.Name(WAND_UPGRADE_TOOLTIP)
     public boolean wandUpgradeTooltip = true;
+    public static final String WAND_UPGRADE_TOOLTIP = "Wand Upgrade Tooltip (MixinToggle)";
 
     @Config.Comment("Remove ebwizardry enchantment info pages from JEI")
-    @Config.Name("Remove Enchantments from JEI (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.jeienchantments.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    @MixinConfig.CompatHandling(modid = "jei", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x JEI")
+    @Config.Name(JEI_ENCHANTMENT_INFO)
     public boolean jeiEnchantmentInfo = true;
+    public static final String JEI_ENCHANTMENT_INFO = "Remove Enchantments from JEI (MixinToggle)";
 
     @Config.Comment("Life drain and the ring of leeching don't heal when hitting a target dummy")
-    @Config.Name("No Life Steal From Target Dummies (MixinToggle)")
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.dummylifesteal.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry")
-    @MixinConfig.CompatHandling(modid = "testdummy", desired = true, warnIngame = false, reason = "Compat for Electroblob's Wizardry x MmmMmmMmmMmm")
+    @Config.Name(NO_DUMMY_LIFE_STEAL)
     public boolean noDummyLifeSteal = true;
+    public static final String NO_DUMMY_LIFE_STEAL = "No Life Steal From Target Dummies (MixinToggle)";
 
     @Config.Comment({
             "Wands use Trinkets and Baubles mana instead of storing their own mana.",
             "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
             "Wands can't be charged with crystals anymore, wizard armor keeps its own mana."
     })
-    @Config.Name("Wands Use Player Mana (MixinToggle)")
+    @Config.Name(WANDS_USE_PLAYER_MANA)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.ebwizardry.playermana.json", defaultValue = false)
-    @MixinConfig.CompatHandling(modid = "ebwizardry", desired = true, warnIngame = false, reason = "Requires mod to properly function")
-    @MixinConfig.CompatHandling(modid = "xat", desired = true, warnIngame = false, reason = "Requires mod to properly function")
     public boolean wandsUsePlayerMana = false;
+    public static final String WANDS_USE_PLAYER_MANA = "Wands Use Player Mana (MixinToggle)";
 
     @Config.Comment({
             "Trinkets and Baubles mana per point of Wizardry mana.",
@@ -118,11 +108,12 @@ public class EBWizardryConfig extends ConfigFolder {
             "Blocks that wizardry spells cannot break",
             "Leave empty to disable mixin (requires restart)"
     })
-    @Config.Name("Wizardry Unbreakable Blocks (MixinToggle)")
+    @Config.Name(WIZARDRY_UNBREAKABLE_BLOCKS)
     public Set<String> wizardryUnbreakableBlocks = new LinkedHashSet<>(Arrays.asList(
             "minecraft:mob_spawner",
             "minecraft:chest"
     ));
+    public static final String WIZARDRY_UNBREAKABLE_BLOCKS = "Wizardry Unbreakable Blocks (MixinToggle)";
 
     @Config.Comment({
             "Loot that can generate in wizardry chests (including the loot it adds to dungeons and jungle temple dispensers).",

@@ -9,6 +9,8 @@
   "mixins": [
     "ebwizardry.ArcaneWorkbenchRecipeCategoryMixin_ArmorUpgrades",
     "ebwizardry.ArcaneWorkbenchRecipeCategoryMixin_Scrolls",
+    "ebwizardry.BlockUtilsMixin",
+    "ebwizardry.ContainerArcaneWorkbenchMixin",
     "ebwizardry.ContainerArcaneWorkbenchMixin_ArmorUpgrades",
     "ebwizardry.EntityEvilWizardMixin_ArmorDrops",
     "ebwizardry.EntityEvilWizardMixin_WandDrops",
@@ -17,11 +19,25 @@
     "ebwizardry.EntityWizardMixin_TomeTrades",
     "ebwizardry.EntityWizardMixin_UpgradeTrades",
     "ebwizardry.EntityWizardMixin_WandDrops",
+    "ebwizardry.ForfeitMixin_PlayerMana",
     "ebwizardry.ImbuementAltarRecipeCategoryMixin",
+    "ebwizardry.ItemArcaneTomeMixin",
+    "ebwizardry.ItemArtefactMixin_Dummy",
+    "ebwizardry.ItemArtefactMixin_PlayerMana",
     "ebwizardry.ItemBlankScrollMixin",
+    "ebwizardry.ItemManaFlaskMixin_PlayerMana",
+    "ebwizardry.ItemWandMixin_PlayerMana",
     "ebwizardry.ItemWizardArmourMixin",
     "ebwizardry.ItemWizardArmourMixin_ArmorUpgrades",
-    "ebwizardry.TileEntityArcaneWorkbenchMixin_ArmorUpgrades"
+    "ebwizardry.LifeDrainMixin_Dummy",
+    "ebwizardry.SlotItemClassListMixin",
+    "ebwizardry.TileEntityArcaneWorkbenchMixin_ArmorUpgrades",
+    "ebwizardry.WizardryEventHandlerMixin_PlayerMana",
+    "ebwizardry.WizardryJEIPluginMixin"
+  ],
+  "client": [
+    "ebwizardry.ItemWandMixin_PlayerManaTooltip",
+    "ebwizardry.ItemWandMixin_UpgradeTooltip"
   ],
   "mixinextras": {
     "minVersion": "0.5.0"

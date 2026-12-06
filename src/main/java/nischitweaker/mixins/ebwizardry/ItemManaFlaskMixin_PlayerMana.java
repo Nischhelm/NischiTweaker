@@ -7,9 +7,12 @@ import com.llamalad7.mixinextras.sugar.Local;
 import electroblob.wizardry.item.ItemManaFlask;
 import electroblob.wizardry.registry.WizardrySounds;
 import electroblob.wizardry.util.EntityUtils;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.EBWizardryConfig;
 import nischitweaker.features.playermana.WandMana;
 import nischitweaker.util.PlayerMana;
 import org.spongepowered.asm.mixin.Final;
@@ -19,6 +22,10 @@ import org.spongepowered.asm.mixin.injection.At;
 
 // mana flasks refill the player's mana, other mana storing items only once the player's mana is full
 @Mixin(ItemManaFlask.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = EBWizardryConfig.DIR, defaultEnabled = false,
+        name = EBWizardryConfig.WANDS_USE_PLAYER_MANA
+)
+@MixinConfig.CompatHandling(modid = "xat", desired = true, warnIngame = false, reason = "Requires mod to properly function")
 public abstract class ItemManaFlaskMixin_PlayerMana extends Item {
     @Shadow(remap = false) @Final public ItemManaFlask.Size size;
 
