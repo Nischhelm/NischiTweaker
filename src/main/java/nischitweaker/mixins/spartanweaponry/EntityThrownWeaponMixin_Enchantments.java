@@ -9,11 +9,16 @@ import com.oblivioussp.spartanweaponry.entity.projectile.EntityThrownWeapon;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.RayTraceResult;
 import nischitweaker.util.ThrownWeaponContext;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.UUID;
 
 @Mixin(EntityThrownWeapon.class)
 public abstract class EntityThrownWeaponMixin_Enchantments {
@@ -26,7 +31,7 @@ public abstract class EntityThrownWeaponMixin_Enchantments {
             original.call(result);
             return;
         }
-        ThrownWeaponContext.run(thrower, self.getWeaponStack(), () -> original.call(result));
+        ThrownWeaponContext.run(thrower, nischitweaker$getSourceStack(thrower, self.getWeaponStack()), () -> original.call(result));
     }
 
     @ModifyExpressionValue(
@@ -60,6 +65,22 @@ public abstract class EntityThrownWeaponMixin_Enchantments {
     private int nischitweaker_spartanweaponryEntityThrownWeapon_onHit_knockback(int knockback) {
         EntityLivingBase thrower = this.nischitweaker$getThrower();
         return thrower == null ? knockback : EnchantmentHelper.getKnockbackModifier(thrower);
+    }
+
+    /**
+     * The thrower's inventory stack the throw came from (matched the same way Spartan Weaponry returns picked up ammo),
+     * so NBT that enchantments write on hit stays on the weapon instead of the thrown copy. Falls back to the thrown copy.
+     */
+    private static ItemStack nischitweaker$getSourceStack(EntityLivingBase thrower, ItemStack thrown) {
+        if (!(thrower instanceof EntityPlayer) || !thrown.hasTagCompound() || !thrown.getTagCompound().hasUniqueId("UUID")) return thrown;
+        UUID uuid = thrown.getTagCompound().getUniqueId("UUID");
+        InventoryPlayer inventory = ((EntityPlayer) thrower).inventory;
+        for (int i = 0; i < inventory.getSizeInventory(); i++) {
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (ItemStack.areItemsEqualIgnoreDurability(stack, thrown) && stack.hasTagCompound()
+                    && uuid.equals(stack.getTagCompound().getUniqueId("UUID"))) return stack;
+        }
+        return thrown;
     }
 
     /**
