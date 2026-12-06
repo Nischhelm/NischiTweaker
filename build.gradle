@@ -48,6 +48,9 @@ minecraft {
     }
 }
 
+// lets a piped "stop" reach the dev server
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }
+
 repositories {
     flatDir { dirs 'libs' }
     maven { url = 'https://www.cursemaven.com' }
