@@ -83,6 +83,29 @@ public class VanillaConfig extends ConfigFolder {
     public boolean stopSprintingWhileRiding = true;
 
     @Config.Comment({
+            "Natural mob spawning reuses one entity per mob type for checking whether a position is valid, like OptiFine does.",
+            "Without this, a new entity gets constructed for every attempted spawn position, even though most attempts fail.",
+            "Unlike OptiFine, the mob that actually spawns is always a new entity, so mods changing mobs during spawn checks (like InControl spawn rule actions) only apply their changes once.",
+            "Disabled if OptiFine is installed"
+    })
+    @Config.Name("Cache Spawn Check Entities (MixinToggle)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.sampleentitycache.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "optifine", desired = false, warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
+    public boolean cacheSpawnCheckEntities = true;
+
+    @Config.Comment({
+            "With only one player in a dimension, natural mob spawning only recalculates which chunks can spawn mobs when the player enters another chunk or once per second, like OptiFine does.",
+            "Without this, they get recalculated every tick.",
+            "Disabled if OptiFine is installed"
+    })
+    @Config.Name("Cache Spawn Chunks (MixinToggle)")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.spawnchunkcache.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "optifine", desired = false, warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
+    public boolean cacheSpawnChunks = true;
+
+    @Config.Comment({
             "Fixes MC-119369: boats breaking when falling specific distances (like 12, 13, 49 or 51 blocks).",
             "Imagine Matt Parker from Stand-up Maths reporting a bug in minecraft: https://www.youtube.com/watch?v=ei58gGM9Z8k",
             "NO_BREAK: boats never break from falling. ALWAYS_BREAK: boats always break when falling more than 3 blocks onto land, like in 1.8",
