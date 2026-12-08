@@ -2,10 +2,12 @@ package nischitweaker.mixins.vanilla;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.world.storage.SaveHandler;
 import net.minecraft.world.storage.WorldInfo;
 import nischitweaker.Tags;
+import nischitweaker.config.folders.VanillaConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -16,6 +18,9 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 @Mixin(SaveHandler.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VanillaConfig.DIR, defaultEnabled = true,
+        name = VanillaConfig.BACKUP_CORRUPTED_LEVEL_DAT
+)
 public abstract class SaveHandlerMixin_CorruptedBackup {
 
     // If level.dat and level.dat_old both fail to load, a fresh level.dat gets created and the first save rotates the corrupted ones away -> copy them aside first

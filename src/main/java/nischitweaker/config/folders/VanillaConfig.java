@@ -17,30 +17,31 @@ import java.util.Set;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class VanillaConfig extends ConfigFolder {
+    public static final String NAME = "Minecraft";
+    public static final String DIR = ConfigHandler.ROOT + "." + NAME;
 
     static {
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.frostwalkermulti.json", () -> ConfigHandler.vanilla.frostWalkerMulti != 1F);
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.newworlddifficulty.json", () -> ConfigHandler.vanilla.newWorldDifficulty != Difficulty.NORMAL);
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.boatfallbreak.json", () -> ConfigHandler.vanilla.boatFallBreak != BoatFallBreak.DISABLE_MIXIN);
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.json", () -> true);
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.srparasites.cylindricaldespawn.json", () -> ConfigHandler.vanilla.cylindricalDespawn, "srparasites");
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.edibleitems.json", () -> ConfigHandler.vanilla.edibleItemNames);
     }
 
     @Config.Comment({
             "Increases frost walker frosted size by this amount. Big multipliers can be laggy.",
             "Disable mixin by setting to 1"
     })
-    @Config.Name("Frost Walker Size Multiplier (MixinToggle)")
+    @Config.Name(FROST_WALKER_MULTI)
     @Config.RangeDouble(min = 0)
     public float frostWalkerMulti = 1.75F;
+    public static final String FROST_WALKER_MULTI = "Frost Walker Size Multiplier (MixinToggle)";
 
     @Config.Comment({
             "Difficulty newly created singleplayer worlds start with. Dedicated servers use server.properties instead",
             "Disable mixin by setting to NORMAL",
             "This is meant to replace Global GameRules' feature, as that updates the config after each world unload"
     })
-    @Config.Name("New World Difficulty (MixinToggle)")
+    @Config.Name(NEW_WORLD_DIFFICULTY)
     public Difficulty newWorldDifficulty = Difficulty.NORMAL;
+    public static final String NEW_WORLD_DIFFICULTY = "New World Difficulty (MixinToggle)";
     public enum Difficulty { //Own enum so the config doesn't load EnumDifficulty during coremod construction (obfuscated names aren't remapped yet)
         PEACEFUL, EASY, NORMAL, HARD
     }
@@ -49,38 +50,38 @@ public class VanillaConfig extends ConfigFolder {
             "If level.dat or level.dat_old fail to load, keep a copy of them as level.dat_corrupted_<date> / level.dat_old_corrupted_<date>.",
             "Without this, a fresh level.dat gets created and the corrupted files are rotated away on the next saves"
     })
-    @Config.Name("Backup Corrupted level.dat (MixinToggle)")
+    @Config.Name(BACKUP_CORRUPTED_LEVEL_DAT)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.corruptedleveldat.json", defaultValue = true)
     public boolean backupCorruptedLevelDat = true;
+    public static final String BACKUP_CORRUPTED_LEVEL_DAT = "Backup Corrupted level.dat (MixinToggle)";
 
     @Config.Comment({
             "Repairing two items in a crafting grid gives back each input's container item.",
             "For repairable items that have one (like No Tree Punching saws) this keeps both inputs in the grid, duping them.",
             "This makes the repair recipe consume both inputs fully."
     })
-    @Config.Name("Fix Repair Recipe Container Item Dupe (MixinToggle)")
+    @Config.Name(FIX_REPAIR_CONTAINER_ITEMS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.repaircontaineritems.json", defaultValue = true)
     public boolean fixRepairContainerItems = true;
+    public static final String FIX_REPAIR_CONTAINER_ITEMS = "Fix Repair Recipe Container Item Dupe (MixinToggle)";
 
     @Config.Comment({
             "Shift-clicking stacked potions or water bottles puts one into each empty bottle slot of the brewing stand.",
             "Shift-clicking blaze powder puts it into the fuel slot first and only into the ingredient slot once the fuel slot is full"
     })
-    @Config.Name("Brewing Stand Shift-Click Fix (MixinToggle)")
+    @Config.Name(BREWING_STAND_SHIFT_CLICK)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.brewingstandshiftclick.json", defaultValue = true)
     public boolean brewingStandShiftClick = true;
+    public static final String BREWING_STAND_SHIFT_CLICK = "Brewing Stand Shift-Click Fix (MixinToggle)";
 
     @Config.Comment({
             "Stops sprinting when riding an entity like a boat.",
             "Without this, the server still thinks the player is sprinting while riding."
     })
-    @Config.Name("Stop Sprinting While Riding (MixinToggle)")
+    @Config.Name(STOP_SPRINTING_WHILE_RIDING)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.ridingsprint.json", defaultValue = true)
     public boolean stopSprintingWhileRiding = true;
+    public static final String STOP_SPRINTING_WHILE_RIDING = "Stop Sprinting While Riding (MixinToggle)";
 
     @Config.Comment({
             "Natural mob spawning reuses one entity per mob type for checking whether a position is valid, like OptiFine does.",
@@ -88,22 +89,20 @@ public class VanillaConfig extends ConfigFolder {
             "Unlike OptiFine, the mob that actually spawns is always a new entity, so mods changing mobs during spawn checks (like InControl spawn rule actions) only apply their changes once.",
             "Disabled if OptiFine is installed"
     })
-    @Config.Name("Cache Spawn Check Entities (MixinToggle)")
+    @Config.Name(CACHE_SPAWN_CHECK_ENTITIES)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.sampleentitycache.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "optifine", desired = false, warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
     public boolean cacheSpawnCheckEntities = true;
+    public static final String CACHE_SPAWN_CHECK_ENTITIES = "Cache Spawn Check Entities (MixinToggle)";
 
     @Config.Comment({
             "With only one player in a dimension, natural mob spawning only recalculates which chunks can spawn mobs when the player enters another chunk or once per second, like OptiFine does.",
             "Without this, they get recalculated every tick.",
             "Disabled if OptiFine is installed"
     })
-    @Config.Name("Cache Spawn Chunks (MixinToggle)")
+    @Config.Name(CACHE_SPAWN_CHUNKS)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.spawnchunkcache.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "optifine", desired = false, warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
     public boolean cacheSpawnChunks = true;
+    public static final String CACHE_SPAWN_CHUNKS = "Cache Spawn Chunks (MixinToggle)";
 
     @Config.Comment({
             "Fixes MC-119369: boats breaking when falling specific distances (like 12, 13, 49 or 51 blocks).",
@@ -111,9 +110,10 @@ public class VanillaConfig extends ConfigFolder {
             "NO_BREAK: boats never break from falling. ALWAYS_BREAK: boats always break when falling more than 3 blocks onto land, like in 1.8",
             "DISABLE_MIXIN: vanilla behaviour"
     })
-    @Config.Name("Boat Fall Breaking (MixinToggle)")
+    @Config.Name(BOAT_FALL_BREAK)
     @Config.RequiresMcRestart
     public BoatFallBreak boatFallBreak = BoatFallBreak.NO_BREAK;
+    public static final String BOAT_FALL_BREAK = "Boat Fall Breaking (MixinToggle)";
     public enum BoatFallBreak {
         DISABLE_MIXIN, NO_BREAK, ALWAYS_BREAK
     }
@@ -123,10 +123,10 @@ public class VanillaConfig extends ConfigFolder {
             "Without this, mobs on the ground despawn instantly while a player is more than 128 blocks above them.",
             "Also applies to SRParasites' own despawn logic if it is installed"
     })
-    @Config.Name("Cylindrical Despawn Distance (MixinToggle)")
+    @Config.Name(CYLINDRICAL_DESPAWN)
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.vanilla.cylindricaldespawn.json", defaultValue = false)
     public boolean cylindricalDespawn = false;
+    public static final String CYLINDRICAL_DESPAWN = "Cylindrical Despawn Distance (MixinToggle)";
 
     @Config.Comment({
             "Creature types that use the cylindrical despawn distance. Vanilla types are MONSTER, CREATURE, AMBIENT and WATER_CREATURE"
@@ -139,8 +139,9 @@ public class VanillaConfig extends ConfigFolder {
             "Only works for items that can't be used with right click already.",
             "Empty list to disable mixin (requires restart)"
     })
-    @Config.Name("Edible Items (MixinToggle)")
+    @Config.Name(EDIBLE_ITEMS)
     public Set<String> edibleItemNames = new LinkedHashSet<>();
+    public static final String EDIBLE_ITEMS = "Edible Items (MixinToggle)";
 
     @Config.Ignore
     private final Set<Item> edibleItems = new HashSet<>();

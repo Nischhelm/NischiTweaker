@@ -6,11 +6,14 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldEntitySpawner;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.fml.common.eventhandler.Event;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.VanillaConfig;
 import nischitweaker.util.SpawnTweaker;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -23,6 +26,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * Keeps one sample entity per class for those checks and only constructs a new one once a sample passes them.
  */
 @Mixin(WorldEntitySpawner.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VanillaConfig.DIR, defaultEnabled = true,
+        name = VanillaConfig.CACHE_SPAWN_CHECK_ENTITIES
+)
+@MixinConfig.CompatHandling(modid = "optifine", desired = false,
+        warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
 public abstract class WorldEntitySpawnerMixin_SampleEntityCache {
     @Unique
     private final SpawnTweaker.SampleEntityCache nischitweaker$sampleEntityCache = new SpawnTweaker.SampleEntityCache();

@@ -3,6 +3,7 @@ package nischitweaker.mixins.vanilla;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
@@ -15,12 +16,17 @@ import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.world.World;
+import nischitweaker.Tags;
 import nischitweaker.config.ConfigHandler;
+import nischitweaker.config.folders.VanillaConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 // items from the edible items config can be eaten like food, without restoring hunger
 @Mixin(Item.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VanillaConfig.DIR, defaultEnabled = false, condition = MixinConfig.Condition.NOT_EMPTY,
+        name = VanillaConfig.EDIBLE_ITEMS
+)
 public abstract class ItemMixin_EdibleItems {
 
     @ModifyReturnValue(method = "getItemUseAction", at = @At("RETURN"))

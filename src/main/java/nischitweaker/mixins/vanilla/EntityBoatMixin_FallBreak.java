@@ -3,7 +3,9 @@ package nischitweaker.mixins.vanilla;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.item.EntityBoat;
+import nischitweaker.Tags;
 import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.VanillaConfig;
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,6 +13,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(EntityBoat.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VanillaConfig.DIR, defaultEnabled = true, condition = MixinConfig.Condition.NOT_EQUALS, toCompare = "DISABLE_MIXIN",
+        name = VanillaConfig.BOAT_FALL_BREAK
+)
 public abstract class EntityBoatMixin_FallBreak {
 
     @Shadow protected abstract EntityBoat.Status getBoatStatus();

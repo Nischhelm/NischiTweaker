@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "vanilla.ContainerBrewingStandMixin",
+    "vanilla.EnchantmentFrostWalkerMixin",
+    "vanilla.EntityBoatMixin_FallBreak",
+    "vanilla.EntityLivingMixin_CylindricalDespawn",
+    "vanilla.ItemMixin_EdibleItems",
+    "vanilla.RecipeRepairItemMixin",
+    "vanilla.SaveHandlerMixin_CorruptedBackup",
+    "vanilla.WorldEntitySpawnerMixin_SampleEntityCache",
+    "vanilla.WorldEntitySpawnerMixin_SpawnChunkCache",
+    "vanilla.WorldInfoMixin_DefaultDifficulty"
+  ],
+  "client": [
+    "vanilla.EntityPlayerSPMixin"
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
+}

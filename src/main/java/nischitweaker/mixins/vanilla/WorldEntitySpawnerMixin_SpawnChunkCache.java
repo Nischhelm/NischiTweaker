@@ -6,11 +6,14 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.WorldEntitySpawner;
 import net.minecraft.world.WorldServer;
+import nischitweaker.Tags;
+import nischitweaker.config.folders.VanillaConfig;
 import nischitweaker.util.SpawnTweaker;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,6 +31,11 @@ import java.util.Set;
  * The periodic update catches chunks that only got sent to the player after the last calculation.
  */
 @Mixin(WorldEntitySpawner.class)
+@MixinConfig.ConfigToggle(file = Tags.MODID, category = VanillaConfig.DIR, defaultEnabled = true,
+        name = VanillaConfig.CACHE_SPAWN_CHUNKS
+)
+@MixinConfig.CompatHandling(modid = "optifine", desired = false,
+        warnIngame = false, reason = "OptiFine replaces natural spawning with its own version of this")
 public abstract class WorldEntitySpawnerMixin_SpawnChunkCache {
     @Shadow @Final private Set<ChunkPos> eligibleChunksForSpawning;
 
