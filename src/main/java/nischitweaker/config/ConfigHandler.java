@@ -182,6 +182,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Aqua Acrobatics")
 	public static AquaAcrobaticsConfig aquaacrobatics = new AquaAcrobaticsConfig();
 
+	@Config.Name(BubbleColumnsConfig.NAME)
+	public static BubbleColumnsConfig bubbleColumns = new BubbleColumnsConfig();
+
 	@Config.Name("Minecraft")
 	public static VanillaConfig vanilla = new VanillaConfig();
 

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "nischitweaker.mixins",
+  "plugin": "fermiumbooter.FermiumMixinPlugin",
+  "refmap": "mixins.nischitweaker.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+    "bubblecolumns.BubbleColumnMixin_UnaffectedMobs",
+    "bubblecolumns.RegistryHandlerMixin"
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
+}
