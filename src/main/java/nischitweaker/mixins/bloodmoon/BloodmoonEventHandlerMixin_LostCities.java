@@ -20,8 +20,7 @@ public abstract class BloodmoonEventHandlerMixin_LostCities {
 
     @ModifyExpressionValue(
             method = "livingUpdate",
-            at = @At(value = "FIELD", target = "Lnet/minecraft/entity/EntityLivingBase;dimension:I"),
-            remap = false
+            at = @At(value = "FIELD", target = "Lnet/minecraft/entity/EntityLivingBase;dimension:I")
     )
     private int nischitweaker_lostCitiesAsOverworld_livingUpdate(int original) {
         return LostCitiesHelper.isLostCities(original) ? 0 : original;
