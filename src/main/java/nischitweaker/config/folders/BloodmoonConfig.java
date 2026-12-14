@@ -35,16 +35,11 @@ public class BloodmoonConfig {
     public boolean lostCitiesBloodmoons = false;
 
     @Config.Comment({
-            "During Lost Cities blood moons, the SRP custom spawner also runs and the parasite mob cap is multiplied by \"Lost Cities Bloodmoon Parasite Cap Multiplier\"",
+            "During Lost Cities blood moons, the SRP custom spawner also runs",
             "Requires \"Lost Cities Bloodmoons\" and SRPMixins",
-            "With SRPMixins \"Fix Spawning Entirely\", SRPMixins already spawns parasites during blood moons. Use its mob cap rules with [bloodmoon = true] instead"
+            "Does nothing with SRPMixins \"Fix Spawning Entirely\", which already spawns parasites during blood moons. Its mob cap rules support [bloodmoon = true]"
     })
     @Config.Name("Lost Cities Bloodmoon Parasites (MixinToggle)")
     @Config.RequiresMcRestart
     public boolean lostCitiesParasites = false;
-
-    @Config.Comment("Parasite mob cap multiplier during blood moons in the Lost Cities dimension")
-    @Config.Name("Lost Cities Bloodmoon Parasite Cap Multiplier")
-    @Config.RangeDouble(min = 0)
-    public float lostCitiesParasiteCapMultiplier = 4;
 }

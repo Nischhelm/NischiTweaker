@@ -6,7 +6,6 @@
   "target": "@env(DEFAULT)",
   "minVersion": "0.8",
   "mixins": [
-    "bloodmoon.BloodmoonHandlerMixin_LostCitiesParasites",
-    "srparasites.SRPSpawningDimensionHandlerMixin_LostCitiesBloodmoonCap"
+    "bloodmoon.BloodmoonHandlerMixin_LostCitiesParasites"
   ]
 }
