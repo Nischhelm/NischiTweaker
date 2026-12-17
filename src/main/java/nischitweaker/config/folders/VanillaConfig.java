@@ -9,10 +9,14 @@ import nischitweaker.MixinUtil;
 import nischitweaker.Tags;
 import nischitweaker.config.ConfigFolder;
 import nischitweaker.config.ConfigHandler;
+import nischitweaker.features.ClientModDisconnectMessages;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 
 @MixinConfig(name = Tags.MODID, classloadEarly = true)
@@ -23,6 +27,7 @@ public class VanillaConfig extends ConfigFolder {
     static {
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.vanilla.json", () -> true);
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.srparasites.cylindricaldespawn.json", () -> ConfigHandler.vanilla.cylindricalDespawn, "srparasites");
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.forge.clientmoddisconnect.json", () -> ConfigHandler.vanilla.clientModDisconnectMessages.keySet());
     }
 
     @Config.Comment({
@@ -146,6 +151,17 @@ public class VanillaConfig extends ConfigFolder {
     @Config.Ignore
     private final Set<Item> edibleItems = new HashSet<>();
 
+    @Config.Comment({
+            "Servers reject joining clients with these messages, instead of Forge's own rejection or the client's \"Fatally missing registry entries\".",
+            "Map of disconnect message to conditions the client's mods have to fulfill. The first message with all conditions fulfilled is used.",
+            "Conditions: +modid (client has the mod) or -modid (client doesn't have the mod),",
+            "optionally with a version range: +modid@[1.2,) (client has the mod in a version within the range) or -modid@[1.2,) (client doesn't have the mod in a version within the range).",
+            "Use \\n for line breaks and § for formatting codes.",
+            "Empty map to disable mixin (requires restart)"
+    })
+    @Config.Name("Client Mod Disconnect Messages (MixinToggle)")
+    public Map<String, ArrayList<String>> clientModDisconnectMessages = new LinkedHashMap<>();
+
     @Override
     protected void updateConfig() {
         edibleItems.clear();
@@ -153,6 +169,7 @@ public class VanillaConfig extends ConfigFolder {
             Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(name.trim()));
             if (item != null) edibleItems.add(item);
         }
+        ClientModDisconnectMessages.update(clientModDisconnectMessages);
     }
 
     public boolean hasCylindricalDespawn(String creatureTypeName) {
