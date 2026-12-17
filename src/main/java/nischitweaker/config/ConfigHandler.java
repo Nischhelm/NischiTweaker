@@ -179,7 +179,7 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name("Waystones")
 	public static WaystonesConfig waystones = new WaystonesConfig();
 
-	@Config.Name("Aqua Acrobatics")
+	@Config.Name(AquaAcrobaticsConfig.NAME)
 	public static AquaAcrobaticsConfig aquaacrobatics = new AquaAcrobaticsConfig();
 
 	@Config.Name(BubbleColumnsConfig.NAME)

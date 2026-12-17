@@ -1,9 +1,20 @@
 package nischitweaker.config.folders;
 
+import fermiumbooter.annotations.MixinConfig;
 import meldexun.betterconfig.api.Order;
 import net.minecraftforge.common.config.Config;
+import nischitweaker.MixinUtil;
+import nischitweaker.Tags;
+import nischitweaker.config.ConfigHandler;
 
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class AquaAcrobaticsConfig {
+    public static final String NAME = "Aqua Acrobatics";
+    public static final String DIR = ConfigHandler.ROOT + "." + NAME;
+
+    static {
+        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.aquaacrobatics.togglesneak.json", () -> true, "aquaacrobatics", "togglesneak");
+    }
 
     @Config.Comment({
             "Makes the sprint swimming values below configurable.",
@@ -51,4 +62,14 @@ public class AquaAcrobaticsConfig {
     @Config.RangeDouble(min = 0)
     @Order(5)
     public float speedMultiplier = 1.0F;
+
+    @Config.Comment({
+            "Fixes toggled sprinting from Toggle Sneak & Sprint doing nothing, Aqua Acrobatics resets it every tick.",
+            "Toggled sprint now works like holding the sprint key, including sprint swimming"
+    })
+    @Config.Name(TOGGLE_SPRINT_FIX)
+    @Config.RequiresMcRestart
+    @Order(6)
+    public boolean toggleSprintFix = true;
+    public static final String TOGGLE_SPRINT_FIX = "Toggle Sneak & Sprint Compat (MixinToggle)";
 }
