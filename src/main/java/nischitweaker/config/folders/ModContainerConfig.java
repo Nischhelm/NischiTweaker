@@ -20,14 +20,13 @@ public class ModContainerConfig {
 
     @Config.Comment({
             "Map of modids to dependencies that should be removed.",
-            "This will not magically remove actual dependencies, just the declaration in @Mod or mcmod.info"
+            "This will not magically remove actual dependencies, just the declaration in @Mod or mcmod.info",
+            "This is to allow modpack devs to deal with *wrong* declared dependencies",
+            "or dependencies that were modified through other changes in the modpack."
     })
     @Config.Name("Removed declared Dependencies (MixinToggle)")
     public Map<String, ArrayList<String>> removedDependencies = new LinkedHashMap<>();
     private void initRemovedDependencies() {
-        removedDependencies.put("zenutils", new ArrayList<>(Collections.singletonList("configanytime")));
-        removedDependencies.put("distanthorizons", new ArrayList<>(Collections.singletonList("mixinbooter")));
-        removedDependencies.put("universaltweaks", new ArrayList<>(Collections.singletonList("configanytime")));
     }
 
     public ModContainerConfig() {
