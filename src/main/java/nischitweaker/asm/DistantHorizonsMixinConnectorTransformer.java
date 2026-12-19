@@ -19,10 +19,10 @@ public class DistantHorizonsMixinConnectorTransformer extends HashMapClassNodeCl
         // Hook.returnTrue(modid)
         registry.add("com.seibel.distanthorizons.forge112.DistantHorizonsMixinConnector", "connect", ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS, method -> {
             MethodInsnNode isModPresent = ASMUtil.first(method).methodInsn("isModPresent").find();
+            MethodInsnNode isModPresent2 = ASMUtil.nextExclusive(method, isModPresent).methodInsn("isModPresent").find();
             ASMUtil.replace(method, isModPresent,
                     new MethodInsnNode(Opcodes.INVOKESTATIC, "nischitweaker/asm/DistantHorizonsMixinConnectorTransformer$Hook", "returnTrue", "(Ljava/lang/String;)Z", false)
             );
-            MethodInsnNode isModPresent2 = ASMUtil.nextExclusive(method, isModPresent).methodInsn("isModPresent").find();
             ASMUtil.replace(method, isModPresent2,
                     new MethodInsnNode(Opcodes.INVOKESTATIC, "nischitweaker/asm/DistantHorizonsMixinConnectorTransformer$Hook", "returnTrue", "(Ljava/lang/String;)Z", false)
             );
