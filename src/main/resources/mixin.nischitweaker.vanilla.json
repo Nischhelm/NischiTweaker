@@ -14,6 +14,7 @@
     "vanilla.ItemMixin_EdibleItems",
     "vanilla.RecipeRepairItemMixin",
     "vanilla.SaveHandlerMixin_CorruptedBackup",
+    "vanilla.TeleporterMixin_PortalLinks",
     "vanilla.WorldEntitySpawnerMixin_SampleEntityCache",
     "vanilla.WorldEntitySpawnerMixin_SpawnChunkCache",
     "vanilla.WorldInfoMixin_DefaultDifficulty"

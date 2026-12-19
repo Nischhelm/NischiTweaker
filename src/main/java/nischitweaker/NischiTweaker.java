@@ -10,6 +10,7 @@ import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.SRParasitesConfig;
 import nischitweaker.features.BaubleDamageModifiers;
 import nischitweaker.features.GreaterXPTome;
+import nischitweaker.features.NetherPortalLinks;
 import nischitweaker.features.QuestBookAutoUpdate;
 import nischitweaker.features.WizardryLootRemoval;
 import nischitweaker.features.antilure.AntiLure;
@@ -49,6 +50,8 @@ public class NischiTweaker {
         }
         if(BaubleDamageModifiers.isEnabled())
             MinecraftForge.EVENT_BUS.register(BaubleDamageModifiers.class);
+        if(NetherPortalLinks.isEnabled())
+            MinecraftForge.EVENT_BUS.register(NetherPortalLinks.class);
         if(WizardryLootRemoval.isEnabled())
             MinecraftForge.EVENT_BUS.register(WizardryLootRemoval.class);
         if(event.getSide().isClient() && ConfigHandler.ebwizardry.wandsUsePlayerMana && Loader.isModLoaded("ebwizardry") && Loader.isModLoaded("xat"))

@@ -124,6 +124,18 @@ public class VanillaConfig extends ConfigFolder {
     }
 
     @Config.Comment({
+            "Each nether portal remembers which portal it leads to, for all players and other entities.",
+            "Going through a portal for the first time finds or builds the destination portal like vanilla and links to it.",
+            "If the destination portal doesn't lead anywhere yet, it links back.",
+            "Several portals can lead to the same portal, but that one only leads back to the first of them.",
+            "Without this, every trip searches for the closest portal, so the way back often ends up at a different portal or builds a new one"
+    })
+    @Config.Name(NETHER_PORTAL_LINKS)
+    @Config.RequiresMcRestart
+    public boolean netherPortalLinks = true;
+    public static final String NETHER_PORTAL_LINKS = "Nether Portal Links (MixinToggle)";
+
+    @Config.Comment({
             "Mobs only check the horizontal distance to the closest player for despawning, like mob spawning does.",
             "Without this, mobs on the ground despawn instantly while a player is more than 128 blocks above them.",
             "Also applies to SRParasites' own despawn logic if it is installed"
