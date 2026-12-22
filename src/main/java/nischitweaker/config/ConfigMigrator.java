@@ -43,7 +43,6 @@ public class ConfigMigrator {
 			IConfigCategory<T> bloodmoon = general.getSubCategories().get("Bloodmoon");
 			if(bloodmoon != null) {
 				renameIfPresent(bloodmoon, "Bloodmoon Minimum Phase (Mixin Toggle)", "Bloodmoon Minimum Phase (MixinToggle)");
-				renameIfPresent(bloodmoon, "Lost Cities Bloodmoon Parasites (Mixin Toggle)", "Lost Cities Bloodmoon Parasites (MixinToggle)");
 			}
 
 			IConfigCategory<T> champions = general.getSubCategories().get("Champions");

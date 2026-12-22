@@ -11,7 +11,6 @@ public class BloodmoonConfig {
 
     static {
         MixinUtil.conditionallyAddMixin("mixin.nischitweaker.bloodmoon.disablebeforephase.json", () -> ConfigHandler.bloodmoon.bloodmoonMinPhase, "bloodmoon", "srparasites", "srpmixins");
-        MixinUtil.conditionallyAddMixin("mixin.nischitweaker.bloodmoon.lostcitiesparasites.json", () -> ConfigHandler.bloodmoon.lostCitiesBloodmoons && ConfigHandler.bloodmoon.lostCitiesParasites, "bloodmoon", "lostcities", "srparasites", "srpmixins");
     }
 
     @Config.Comment({
@@ -25,7 +24,8 @@ public class BloodmoonConfig {
 
     @Config.Comment({
             "Blood moons also happen in the Lost Cities dimension, at the same time as in the overworld",
-            "Requires Bloodmoon on the client to see the red moon"
+            "Requires Bloodmoon on the client to see the red moon",
+            "With SRPMixins \"Fix Spawning Entirely\", they also spawn parasites. Its mob cap rules support [bloodmoon = true]"
     })
     @Config.Name("Lost Cities Bloodmoons (MixinToggle)")
     @Config.RequiresMcRestart
@@ -33,13 +33,4 @@ public class BloodmoonConfig {
     @MixinConfig.CompatHandling(modid = "bloodmoon", desired = true, warnIngame = false, reason = "Compat for Bloodmoon")
     @MixinConfig.CompatHandling(modid = "lostcities", desired = true, warnIngame = false, reason = "Compat for The Lost Cities")
     public boolean lostCitiesBloodmoons = false;
-
-    @Config.Comment({
-            "During Lost Cities blood moons, the SRP custom spawner also runs",
-            "Requires \"Lost Cities Bloodmoons\" and SRPMixins",
-            "Does nothing with SRPMixins \"Fix Spawning Entirely\", which already spawns parasites during blood moons. Its mob cap rules support [bloodmoon = true]"
-    })
-    @Config.Name("Lost Cities Bloodmoon Parasites (MixinToggle)")
-    @Config.RequiresMcRestart
-    public boolean lostCitiesParasites = false;
 }
