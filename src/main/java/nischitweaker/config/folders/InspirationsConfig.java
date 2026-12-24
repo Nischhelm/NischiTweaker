@@ -18,4 +18,10 @@ public class InspirationsConfig {
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.inspirations.cauldroncoffe.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "inspirations", desired = true, warnIngame = false, reason = "Compat for Inspirations")
     public boolean cauldronCoffeeProtection = true;
+
+    @Config.Comment("Fix glass trapdoors dropping as differing items that don't stack, depending on how they were placed and whether they were open")
+    @Config.Name("Glass Trapdoor Drop Fix (MixinToggle)")
+    @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.inspirations.glasstrapdoordrop.json", defaultValue = true)
+    @MixinConfig.CompatHandling(modid = "inspirations", desired = true, warnIngame = false, reason = "Compat for Inspirations")
+    public boolean glassTrapdoorDropFix = true;
 }
