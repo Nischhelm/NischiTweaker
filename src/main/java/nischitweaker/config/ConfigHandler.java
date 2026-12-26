@@ -185,6 +185,9 @@ public class ConfigHandler extends ConfigFolder {
 	@Config.Name(BubbleColumnsConfig.NAME)
 	public static BubbleColumnsConfig bubbleColumns = new BubbleColumnsConfig();
 
+	@Config.Name("Oceanic Expanse")
+	public static OceanicExpanseConfig oceanicexpanse = new OceanicExpanseConfig();
+
 	@Config.Name("Minecraft")
 	public static VanillaConfig vanilla = new VanillaConfig();
 

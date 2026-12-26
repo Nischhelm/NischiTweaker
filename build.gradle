@@ -117,7 +117,7 @@ dependencies {
     implementation fg.deobf("curse.maven:betternether-311377:2859893")
     implementation fg.deobf("curse.maven:alcatrazcore-304493:2666560")
     implementation fg.deobf("curse.maven:charm-318872:3146596")
-    implementation fg.deobf("curse.maven:oceanic-expanse-840576:7009970")
+    implementation fg.deobf("curse.maven:oceanic-expanse-840576:9534566")
     implementation fg.deobf("curse.maven:qualitytools-264756:2732994")
     implementation fg.deobf("curse.maven:materialtweaker-679116:4178657")
     implementation fg.deobf("curse.maven:luckified-1105213:7064854")
