@@ -9,6 +9,7 @@ import nischitweaker.asm.indev.bloodmoon.BloodmoonDevMappingsTransformer;
 import nischitweaker.asm.DistantHorizonsMixinConnectorTransformer;
 import nischitweaker.asm.EnchanterToolsClassTransformer;
 import nischitweaker.asm.indev.invtweaks.InvTweaksDevAccessTransformer;
+import nischitweaker.asm.zenutils.ZenUtilsMixinAccessTransformer;
 import nischitweaker.asm.zenutils.ZenUtilsShareTransformer;
 
 import java.util.Map;
@@ -21,6 +22,8 @@ public class NischiTweakerPlugin implements IFMLLoadingPlugin {
 			Launch.classLoader.registerTransformer(ConfigAnytimeClassTransformer.class.getName());
 		if(FermiumJarScanner.isModVersionInRange("zenutils", "[1.26.0,1.28.7)"))
 			Launch.classLoader.registerTransformer(ZenUtilsShareTransformer.class.getName());
+		if(FermiumJarScanner.isModVersionInRange("zenutils", "[1.20.2,1.28.0)"))
+			Launch.classLoader.registerTransformer(ZenUtilsMixinAccessTransformer.class.getName());
 		if(FermiumJarScanner.isModPresent("distanthorizons"))
 			Launch.classLoader.registerTransformer(DistantHorizonsMixinConnectorTransformer.class.getName());
 
