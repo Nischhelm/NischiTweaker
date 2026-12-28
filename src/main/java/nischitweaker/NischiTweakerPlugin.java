@@ -18,7 +18,7 @@ import java.util.Map;
 public class NischiTweakerPlugin implements IFMLLoadingPlugin {
 
 	public NischiTweakerPlugin() {
-		if(FermiumJarScanner.isModVersionInRange("zenutils", "[1.25.0,)"))
+		if(FermiumJarScanner.isModVersionInRange("zenutils", "[1.26.16,)"))
 			Launch.classLoader.registerTransformer(ConfigAnytimeClassTransformer.class.getName());
 		if(FermiumJarScanner.isModVersionInRange("zenutils", "[1.26.0,1.28.7)"))
 			Launch.classLoader.registerTransformer(ZenUtilsShareTransformer.class.getName());
