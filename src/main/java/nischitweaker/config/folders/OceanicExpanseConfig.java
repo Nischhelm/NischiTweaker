@@ -15,6 +15,6 @@ public class OceanicExpanseConfig {
     @Config.Name("Turtle and Crab Spawn Fix (MixinToggle)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.oceanicexpanse.beachspawns.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "oe", targetVersionRange = "1.2.3", desired = true, warnIngame = false, reason = "Temporary Compat for Oceanic Expanse 1.2.3")
+    @MixinConfig.CompatHandling(modid = "oe", targetVersionRange = "[1.2.3]", desired = true, warnIngame = false, reason = "Temporary Compat for Oceanic Expanse 1.2.3")
     public boolean beachSpawnFix = true;
 }

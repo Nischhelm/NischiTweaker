@@ -77,7 +77,7 @@ public class EnchanterToolsConfig {
     @Config.Name("Fix Min Enchanting Lvl (Mixin & ASM Toggle)")
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(mixinJson = "mixin.nischitweaker.enchantertools.minenchlvl.json", defaultValue = true)
-    @MixinConfig.CompatHandling(modid = "enchanter_tools", targetVersionRange = "1.1.1a", desired = true, warnIngame = false, reason = "Compat for Enchanter Tools")
+    @MixinConfig.CompatHandling(modid = "enchanter_tools", targetVersionRange = "[1.1.1a]", desired = true, warnIngame = false, reason = "Compat for Enchanter Tools")
     @Order(8)
     public boolean fixMinEnchantLvl = true;
 
