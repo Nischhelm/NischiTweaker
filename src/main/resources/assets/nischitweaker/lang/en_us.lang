@@ -47,3 +47,11 @@ nischitweaker.bountifulbaubles.modifier.jagged.info=§9Jagged: +2% damage
 nischitweaker.bountifulbaubles.modifier.spiked.info=§9Spiked: +4% damage
 nischitweaker.bountifulbaubles.modifier.angry.info=§9Angry: +6% damage
 nischitweaker.bountifulbaubles.modifier.menacing.info=§9Menacing: +8% damage
+
+nischitweaker.distanthorizons.disabled=Distant Horizons is disabled, click to enable
+nischitweaker.distanthorizons.pending=Distant Horizons will be enabled after a restart, click to undo
+nischitweaker.distanthorizons.enable.title=Enable Distant Horizons?
+nischitweaker.distanthorizons.enable.text=Shows terrain far beyond your render distance, but costs performance. Needs a restart.
+nischitweaker.distanthorizons.quit.title=Distant Horizons will be enabled after a restart
+nischitweaker.distanthorizons.quit.text=Quit the game now?
+nischitweaker.distanthorizons.quit.later=Later

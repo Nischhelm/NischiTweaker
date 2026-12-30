@@ -7,12 +7,24 @@ import net.minecraft.launchwrapper.IClassTransformer;
 import nischitweaker.config.ConfigHandler;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 
 public class DistantHorizonsMixinConnectorTransformer extends HashMapClassNodeClassTransformer implements IClassTransformer {
 
     @Override
     protected void registerTransformers(IClassTransformerRegistry registry) {
+        if(ConfigHandler.distantHorizons.disableDistantHorizons) {
+            // Don't add any of DHs mixins, they would call into the disabled mod
+            registry.add("com.seibel.distanthorizons.forge112.DistantHorizonsMixinConnector", "connect", ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS, method -> {
+                method.instructions.clear();
+                method.tryCatchBlocks.clear();
+                method.localVariables = null;
+                method.instructions.add(new InsnNode(Opcodes.RETURN));
+            });
+            return;
+        }
+
         if(!ConfigHandler.distantHorizons.removeMixinBooterDependency) return;
 
         // Replace both ModDiscoverer.isModPresent(modid) calls by

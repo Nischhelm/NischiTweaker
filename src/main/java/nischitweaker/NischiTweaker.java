@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
 import nischitweaker.config.ConfigHandler;
 import nischitweaker.config.folders.SRParasitesConfig;
 import nischitweaker.features.BaubleDamageModifiers;
+import nischitweaker.features.DistantHorizonsButton;
 import nischitweaker.features.GreaterXPTome;
 import nischitweaker.features.NetherPortalLinks;
 import nischitweaker.features.QuestBookAutoUpdate;
@@ -56,6 +57,8 @@ public class NischiTweaker {
             MinecraftForge.EVENT_BUS.register(WizardryLootRemoval.class);
         if(event.getSide().isClient() && ConfigHandler.ebwizardry.wandsUsePlayerMana && Loader.isModLoaded("ebwizardry") && Loader.isModLoaded("xat"))
             MinecraftForge.EVENT_BUS.register(WandManaCostPreview.class);
+        if(event.getSide().isClient() && DistantHorizonsButton.isEnabled())
+            MinecraftForge.EVENT_BUS.register(DistantHorizonsButton.class);
     }
 
     @Mod.EventHandler
