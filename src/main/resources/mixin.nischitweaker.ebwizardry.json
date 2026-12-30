@@ -21,6 +21,7 @@
     "ebwizardry.EntityWizardMixin_WandDrops",
     "ebwizardry.ForfeitMixin_PlayerMana",
     "ebwizardry.ImbuementAltarRecipeCategoryMixin",
+    "ebwizardry.IntimidateMixin_Lycanites",
     "ebwizardry.ItemArcaneTomeMixin",
     "ebwizardry.ItemArtefactMixin_Dummy",
     "ebwizardry.ItemArtefactMixin_PlayerMana",

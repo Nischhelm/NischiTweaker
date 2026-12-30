@@ -85,6 +85,11 @@ public class EBWizardryConfig extends ConfigFolder {
     public boolean noDummyLifeSteal = true;
     public static final String NO_DUMMY_LIFE_STEAL = "No Life Steal From Target Dummies (MixinToggle)";
 
+    @Config.Comment("Lycanites mobs hit by the intimidate spell flee from the caster like other mobs, except bosses")
+    @Config.Name(INTIMIDATE_LYCANITES)
+    public boolean intimidateLycanites = true;
+    public static final String INTIMIDATE_LYCANITES = "Intimidate Affects Lycanites Mobs (MixinToggle)";
+
     @Config.Comment({
             "Wands use Trinkets and Baubles mana instead of storing their own mana.",
             "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
