@@ -101,6 +101,11 @@ public class EBWizardryConfig extends ConfigFolder {
     ));
     public static final String GRAPPLE_BLACKLIST = "Grapple Mob Blacklist (MixinToggle)";
 
+    @Config.Comment("Mobs pulled by a player's grapple spell attack that player")
+    @Config.Name(GRAPPLE_AGGRO)
+    public boolean grappleAggro = true;
+    public static final String GRAPPLE_AGGRO = "Grapple Aggros Mobs (MixinToggle)";
+
     @Config.Comment({
             "Wands use Trinkets and Baubles mana instead of storing their own mana.",
             "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
