@@ -43,6 +43,6 @@ public abstract class InfernalMobsCoreMixin {
         int phase = SRPSaveDataInterface.get(world, player, null).getEvolutionPhase(world.provider.getDimension());
         if (phase < 9) return original; // below phase 9: no increase
 
-        return (int) (original / (1. + ConfigHandler.infernalmobs.infernalParasiteChanceIncrease));
+        return Math.max(1, (int) (original / (1. + ConfigHandler.infernalmobs.infernalParasiteChanceIncrease)));
     }
 }
