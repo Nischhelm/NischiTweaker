@@ -20,6 +20,7 @@
     "ebwizardry.EntityWizardMixin_UpgradeTrades",
     "ebwizardry.EntityWizardMixin_WandDrops",
     "ebwizardry.ForfeitMixin_PlayerMana",
+    "ebwizardry.GrappleMixin_Blacklist",
     "ebwizardry.ImbuementAltarRecipeCategoryMixin",
     "ebwizardry.IntimidateMixin_Lycanites",
     "ebwizardry.ItemArcaneTomeMixin",

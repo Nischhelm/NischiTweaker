@@ -91,6 +91,17 @@ public class EBWizardryConfig extends ConfigFolder {
     public static final String INTIMIDATE_LYCANITES = "Intimidate Affects Lycanites Mobs (MixinToggle)";
 
     @Config.Comment({
+            "Mobs that the grapple spell can't pull (modid:name), PLAYER for players",
+            "Leave empty to disable mixin (requires restart)"
+    })
+    @Config.Name(GRAPPLE_BLACKLIST)
+    public Set<String> grappleBlacklist = new LinkedHashSet<>(Arrays.asList(
+            "PLAYER",
+            "minecraft:ender_dragon"
+    ));
+    public static final String GRAPPLE_BLACKLIST = "Grapple Mob Blacklist (MixinToggle)";
+
+    @Config.Comment({
             "Wands use Trinkets and Baubles mana instead of storing their own mana.",
             "Condenser and siphon upgrades, the rings of condensing and extraction and mana flasks refill the player's mana instead.",
             "Wands can't be charged with crystals anymore, wizard armor keeps its own mana."
@@ -129,6 +140,8 @@ public class EBWizardryConfig extends ConfigFolder {
     public Set<String> chestLoot = new LinkedHashSet<>(CHEST_LOOT_CATEGORIES.keySet());
 
     private final Set<Block> unbreakableBlocks = new HashSet<>();
+    private final Set<ResourceLocation> ungrappleableMobs = new HashSet<>();
+    private boolean playersUngrappleable = false;
 
     public EBWizardryConfig() {
         super("ebwizardry");
@@ -141,10 +154,25 @@ public class EBWizardryConfig extends ConfigFolder {
             ResourceLocation loc = new ResourceLocation(name.trim());
             if (ForgeRegistries.BLOCKS.containsKey(loc)) unbreakableBlocks.add(ForgeRegistries.BLOCKS.getValue(loc));
         }
+
+        ungrappleableMobs.clear();
+        playersUngrappleable = false;
+        for (String name : grappleBlacklist) {
+            if (name.trim().equalsIgnoreCase("PLAYER")) playersUngrappleable = true;
+            else ungrappleableMobs.add(new ResourceLocation(name.trim()));
+        }
     }
 
     public boolean isWizardryUnbreakable(Block block) {
         return unbreakableBlocks.contains(block);
+    }
+
+    public boolean arePlayersUngrappleable() {
+        return playersUngrappleable;
+    }
+
+    public boolean isUngrappleable(ResourceLocation mob) {
+        return ungrappleableMobs.contains(mob);
     }
 
     public static final Map<String, List<String>> CHEST_LOOT_CATEGORIES = new LinkedHashMap<>();
